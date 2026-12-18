@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Микроэкономика: учебник курса</title>
+<meta name="claude:search" content="Интерактивный учебник по микроэкономике из 11 глав: экономическая теория, спрос и предложение, поведение потребителя, фирма и издержки, совершенная конкуренция, монополия, монополистическая конкуренция, олигополия и рынки факторов. В каждой главе есть теория, формулы, живые графики с ползунками и подробные решения задач домашних заданий. Похож на конспект и задачник в одном.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#161412,#ece8e2);
+--mute:light-dark(#5d5750,#a9a199);--line:light-dark(#cfcac2,#3a3531);--acc:light-dark(#c8371e,#ef5f44);
+--acc2:light-dark(#1d5c8f,#6fb0e8);--soft:light-dark(#f4f1ec,#2a2622);--ok:light-dark(#1f7a4d,#5cc690);--warn:light-dark(#fbeae5,#3a211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(34px,6vw,54px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:23px;font-weight:700;margin:42px 0 12px}
+h4{font-size:18px;margin:26px 0 8px}
+p{margin:0 0 14px}
+ul,ol{padding-left:22px;margin:0 0 14px}li{margin:4px 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.col{max-width:800px;margin:0 auto}
+/* hero */
+.hero{background:var(--acc);color:#fff;padding:34px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:19px;max-width:520px;opacity:.95;margin-top:16px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;font-size:16px;cursor:pointer;background:none;color:inherit;font-family:inherit}
+.btn.fill{background:#fff;color:#c8371e;border-color:#fff}
+.btn:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.heroviz{background:#fff;color:#161412;border-radius:18px;padding:16px 16px 12px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
+.heroviz svg{width:100%;height:300px;display:block}
+.heroviz .cap{font-size:14px;color:#5d5750;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 16px;margin-top:8px}
+.ctrls label{font-size:14px;display:flex;flex-direction:column;gap:2px}
+input[type=range]{width:100%;height:30px;accent-color:#c8371e}
+/* nav */
+nav.toc{position:relative;background:var(--ink);color:var(--bg);z-index:20}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+nav.toc .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav.toc a{flex:none;color:var(--bg);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:600;opacity:.8}
+nav.toc a:hover,nav.toc a.on{opacity:1;background:color-mix(in srgb,var(--bg) 16%,transparent)}
+/* chapters */
+section.ch{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end;margin-bottom:26px}
+.chnum{font-size:clamp(64px,10vw,112px);font-weight:800;line-height:.8;color:var(--acc)}
+.chhead .sub{color:var(--mute);margin-top:10px;font-size:16px}
+.key{background:var(--panel);border-left:5px solid var(--acc);padding:16px 20px;border-radius:0 12px 12px 0;margin:18px 0}
+.key b:first-child{display:block;margin-bottom:4px}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:14px 0;overflow-x:auto}
+.f .katex-display{margin:6px 0}
+.trap{background:var(--warn);border-radius:12px;padding:14px 18px;margin:16px 0}
+.trap b:first-child{color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.card h4{margin-top:0}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px;margin:12px 0;border-radius:10px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+.num td,.num th{text-align:right}.num td:first-child,.num th:first-child{text-align:left}
+.viz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:20px 0}
+.viz svg{width:100%;height:320px;display:block}
+.viz .out{font-size:15px;color:var(--mute);margin-top:6px}
+.viz .out b{color:var(--ink)}
+.viz input[type=range]{accent-color:var(--acc)}
+/* tasks */
+.hw{margin-top:40px}
+.hw>h3{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.hw>h3 small{font-size:15px;color:var(--mute);font-weight:500}
+details.t{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+details.t>summary{cursor:pointer;padding:14px 18px;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+details.t>summary::-webkit-details-marker{display:none}
+details.t>summary .n{font-weight:800;color:var(--acc);min-width:28px}
+details.t>summary .tg{font-size:13px;color:var(--mute);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+details.t[open]>summary .tg{background:var(--acc);color:#fff;border-color:var(--acc)}
+details.t .sol{padding:2px 18px 16px 58px;border-top:1px dashed var(--line)}
+details.t .sol::before{content:"Решение";display:block;font-weight:700;color:var(--ok);margin:12px 0 6px}
+@media(max-width:600px){details.t .sol{padding-left:18px}}
+.ans{display:inline-block;background:color-mix(in srgb,var(--ok) 14%,transparent);border-radius:8px;padding:2px 10px;font-weight:700}
+.note{font-size:15px;color:var(--mute);border-left:3px solid var(--acc2);padding-left:12px;margin:10px 0}
+.tf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.tf .v{font-weight:800}.tf .y{color:var(--ok)}.tf .x{color:var(--acc)}
+footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
+.gamebar{background:var(--ink);color:var(--bg);padding:26px 0}
+.gamebar .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.gamebar .btn{color:var(--bg)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.heroviz svg{height:260px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.viz svg{height:260px}}
+svg text{font-family:"Golos Text",system-ui,sans-serif}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<div>
+<h1>Микроэкономика: учебник курса</h1>
+<p class="lead">11 глав по лекциям и семинарам: от альтернативных издержек до модели Курно. В каждой главе теория простым языком, формулы, живые графики и разобранные задачи из всех домашних заданий.</p>
+<div class="meta">
+<a class="btn fill" href="#t1">Начать с главы 1</a>
+<a class="btn" id="gamelink" href="#game">Играть в «Микро-Сити»</a>
+</div>
+</div>
+<figure class="heroviz" style="margin:0">
+<div class="cap"><b>Рынок мороженого: сдвиньте спрос и предложение</b><span id="hOut"></span></div>
+<svg id="hero" role="img" aria-label="График спроса и предложения с равновесием"></svg>
+<div class="ctrls">
+<label>Спрос (жара, доходы) <input id="hD" type="range" min="-30" max="30" value="0"></label>
+<label>Предложение (технологии, издержки) <input id="hS" type="range" min="-30" max="30" value="0"></label>
+<label>Акциз на продавцов, руб./шт. <input id="hT" type="range" min="0" max="30" value="0"></label>
+</div>
+</figure>
+</div>
+</header>
+<nav class="toc" aria-label="Главы"><div class="scroll" id="toc">
+<a href="#t1">1. Наука</a><a href="#t2">2. Спрос и предложение</a><a href="#t3">3. Полезность и бюджет</a><a href="#t4">4. Поведение потребителя</a><a href="#t5">5. Фирма</a><a href="#t6">6. Издержки</a><a href="#t7">7. Совершенная конкуренция</a><a href="#t8">8. Монополия</a><a href="#t9">9. Монопол. конкуренция</a><a href="#t10">10. Олигополия</a><a href="#t11">11. Рынки факторов</a><a href="#cheat">Шпаргалка</a>
+</div></nav>
+<main>
