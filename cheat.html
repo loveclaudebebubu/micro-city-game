@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+    <html lang="ru">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Микроэкономика: шпаргалка с алгоритмами решения задач</title>
+    <meta name="claude:search" content="Шпаргалка по микроэкономике: пошаговые алгоритмы решения всех типов задач курса — альтернативные издержки, ГПВ, рыночный спрос, равновесие и излишки, потоварный налог, эластичность, оптимум потребителя, эффекты дохода и замещения, издержки, совершенная конкуренция, монополия, ценовая дискриминация, монополистическая конкуренция, теория игр, Курно, рынок труда, NPV. Признаки задачи, шаги, ловушки и ссылки на примеры.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    <style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#161412,#ece8e2);
+--mute:light-dark(#5d5750,#a9a199);--line:light-dark(#cfcac2,#3a3531);--acc:light-dark(#c8371e,#ef5f44);
+--acc2:light-dark(#1d5c8f,#6fb0e8);--soft:light-dark(#f4f1ec,#2a2622);--ok:light-dark(#1f7a4d,#5cc690);--warn:light-dark(#fbeae5,#3a211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(34px,6vw,54px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:23px;font-weight:700;margin:42px 0 12px}
+h4{font-size:18px;margin:26px 0 8px}
+p{margin:0 0 14px}
+ul,ol{padding-left:22px;margin:0 0 14px}li{margin:4px 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.col{max-width:800px;margin:0 auto}
+/* hero */
+.hero{background:var(--acc);color:#fff;padding:34px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:19px;max-width:520px;opacity:.95;margin-top:16px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;font-size:16px;cursor:pointer;background:none;color:inherit;font-family:inherit}
+.btn.fill{background:#fff;color:#c8371e;border-color:#fff}
+.btn:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.heroviz{background:#fff;color:#161412;border-radius:18px;padding:16px 16px 12px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
+.heroviz svg{width:100%;height:300px;display:block}
+.heroviz .cap{font-size:14px;color:#5d5750;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 16px;margin-top:8px}
+.ctrls label{font-size:14px;display:flex;flex-direction:column;gap:2px}
+input[type=range]{width:100%;height:30px;accent-color:#c8371e}
+/* nav */
+nav.toc{position:relative;background:var(--ink);color:var(--bg);z-index:20}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+nav.toc .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav.toc a{flex:none;color:var(--bg);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:600;opacity:.8}
+nav.toc a:hover,nav.toc a.on{opacity:1;background:color-mix(in srgb,var(--bg) 16%,transparent)}
+/* chapters */
+section.ch{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end;margin-bottom:26px}
+.chnum{font-size:clamp(64px,10vw,112px);font-weight:800;line-height:.8;color:var(--acc)}
+.chhead .sub{color:var(--mute);margin-top:10px;font-size:16px}
+.key{background:var(--panel);border-left:5px solid var(--acc);padding:16px 20px;border-radius:0 12px 12px 0;margin:18px 0}
+.key b:first-child{display:block;margin-bottom:4px}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:14px 0;overflow-x:auto}
+.f .katex-display{margin:6px 0}
+.trap{background:var(--warn);border-radius:12px;padding:14px 18px;margin:16px 0}
+.trap b:first-child{color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.card h4{margin-top:0}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px;margin:12px 0;border-radius:10px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+.num td,.num th{text-align:right}.num td:first-child,.num th:first-child{text-align:left}
+.viz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:20px 0}
+.viz svg{width:100%;height:320px;display:block}
+.viz .out{font-size:15px;color:var(--mute);margin-top:6px}
+.viz .out b{color:var(--ink)}
+.viz input[type=range]{accent-color:var(--acc)}
+/* tasks */
+.hw{margin-top:40px}
+.hw>h3{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.hw>h3 small{font-size:15px;color:var(--mute);font-weight:500}
+details.t{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+details.t>summary{cursor:pointer;padding:14px 18px;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+details.t>summary::-webkit-details-marker{display:none}
+details.t>summary .n{font-weight:800;color:var(--acc);min-width:28px}
+details.t>summary .tg{font-size:13px;color:var(--mute);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+details.t[open]>summary .tg{background:var(--acc);color:#fff;border-color:var(--acc)}
+details.t .sol{padding:2px 18px 16px 58px;border-top:1px dashed var(--line)}
+details.t .sol::before{content:"Решение";display:block;font-weight:700;color:var(--ok);margin:12px 0 6px}
+@media(max-width:600px){details.t .sol{padding-left:18px}}
+.ans{display:inline-block;background:color-mix(in srgb,var(--ok) 14%,transparent);border-radius:8px;padding:2px 10px;font-weight:700}
+.note{font-size:15px;color:var(--mute);border-left:3px solid var(--acc2);padding-left:12px;margin:10px 0}
+.tf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.tf .v{font-weight:800}.tf .y{color:var(--ok)}.tf .x{color:var(--acc)}
+footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
+.gamebar{background:var(--ink);color:var(--bg);padding:26px 0}
+.gamebar .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.gamebar .btn{color:var(--bg)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.heroviz svg{height:260px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.viz svg{height:260px}}
+svg text{font-family:"Golos Text",system-ui,sans-serif}
+
+.top{background:var(--ink);color:var(--bg);padding:40px 0 30px}
+.top .wrap{max-width:980px}
+.top h1{font-size:clamp(30px,5vw,48px);margin:0 0 10px;line-height:1.05}
+.top p{margin:0 0 18px;opacity:.85;max-width:680px}
+.top .row{display:flex;flex-wrap:wrap;gap:10px}
+.top .row a,.top .row button{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:10px 16px;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);background:transparent;color:var(--bg);text-decoration:none;cursor:pointer;min-height:44px}
+.top .row .pri{background:var(--acc);border-color:var(--acc);color:#fff}
+nav.sems{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sems .in{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;max-width:980px;margin:0 auto}
+nav.sems a{flex:none;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px;min-width:62px}
+nav.sems a .cnt{font-size:12px;color:var(--mute)}
+nav.sems a.full .cnt{color:var(--ok);font-weight:700}
+main.sp{max-width:980px;margin:0 auto;padding:10px 20px 60px}
+.sem{padding-top:30px;scroll-margin-top:70px}
+.semhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+.semhead h2{margin:0;font-size:clamp(24px,3.4vw,32px)}
+.semhead p{margin:4px 0 0;color:var(--mute)}
+.semhead .book{color:var(--acc);font-weight:600;text-decoration:none;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;scroll-margin-top:80px}
+.card.isdone{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.card header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
+.card .no{font-weight:800;color:var(--acc);font-size:17px}
+.card .tg{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mute)}
+.card .done{margin-left:auto;font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.card .done input{width:18px;height:18px;accent-color:var(--ok)}
+.cond p{margin:0 0 8px}
+.cond ol.sub{list-style:none;padding-left:6px;margin:6px 0 8px}
+.cond ol.sub li{margin:4px 0;padding-left:26px;text-indent:-26px}
+.cond ol.sub li.nest{padding-left:48px;color:var(--mute)}
+.cond ol.sub li.bul{padding-left:18px;text-indent:-12px}
+.cond ol.sub li.bul::before{content:"• ";color:var(--acc)}
+.cond .lt{display:inline-block;width:22px;text-indent:0;color:var(--mute)}
+.tw{overflow-x:auto;margin:8px 0 10px}
+table.ct{border-collapse:collapse;font-size:14px;min-width:100%}
+table.ct th,table.ct td{border:1px solid var(--line);padding:6px 9px;text-align:center}
+table.ct th{background:var(--soft)}
+table.ct td:first-child,table.ct th:first-child{text-align:left}
+img.fig{display:block;max-width:100%;margin:8px 0;background:#fff;border-radius:8px;padding:6px}
+.solbox{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.solbox>summary{cursor:pointer;color:var(--acc);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.solbox>summary::-webkit-details-marker{display:none}
+.solbox>summary::before{content:"▸";transition:transform .15s}
+.solbox[open]>summary::before{transform:rotate(90deg)}
+.solbox .hide,.solbox[open] .show{display:none}.solbox[open] .hide{display:inline}
+.solbox .sol{padding:8px 0 0}
+html,body{overflow-x:clip}
+.card{min-width:0;overflow-wrap:break-word}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.card .katex{white-space:normal}
+footer.sf{max-width:980px;margin:0 auto;padding:0 20px 50px;color:var(--mute);font-size:14px}
+@media print{nav.sems,.top .row,.card .done{display:none}.solbox>summary{display:none}.solbox .sol{display:block}.card{break-inside:avoid}}
+
+.card h3.st{font-size:17px;margin:16px 0 6px;color:var(--ink)}
+.card .sol p{margin:0 0 8px}
+.mine{margin-top:14px;border-radius:12px;padding:12px 14px;background:var(--warn);border-left:4px solid var(--acc)}
+.mine.ok{background:color-mix(in srgb,var(--ok) 12%,var(--panel));border-left-color:var(--ok)}
+.sim{margin:12px 0 0;font-size:14px;color:var(--mute)}.sim a{color:var(--acc)}
+.chk{color:var(--mute);font-size:15px}
+td.lost{color:var(--acc);font-weight:700}
+table.tf1 td{text-align:left;vertical-align:top}table.tf1 td:first-child{font-weight:700}
+table.tf1 td.yes{color:var(--ok);font-weight:800}table.tf1 td.no{color:var(--acc);font-weight:800}
+table.tf1 tr.miss td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
+table.tf1 td:nth-child(2){min-width:220px}table.tf1 td:nth-child(4){min-width:240px}
+figure.fg{margin:12px 0;background:var(--soft);border-radius:12px;padding:10px}
+figure.fg figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+svg.ch{width:100%;max-width:560px;height:auto;display:block}
+svg.ch .ax{stroke:var(--ink);stroke-width:1.5}svg.ch .gd{stroke:var(--mute);stroke-dasharray:4 4;stroke-width:1}
+svg.ch .c1{stroke:var(--acc2);stroke-width:3}svg.ch .c2{stroke:var(--acc);stroke-width:3}svg.ch .c3{stroke:var(--mute);stroke-width:2;stroke-dasharray:7 5}svg.ch .c4{stroke:var(--ok);stroke-width:2.5}
+svg.ch .pt{fill:var(--ink)}svg.ch text{font-family:"Golos Text",system-ui,sans-serif;fill:var(--ink)}
+svg.ch .lb{font-size:13px;font-weight:600}svg.ch .tk{font-size:12px;fill:var(--mute)}svg.ch .tx{font-size:13px}
+svg.ch .c1t{fill:var(--acc2)}svg.ch .c2t{fill:var(--acc)}svg.ch .c3t{fill:var(--mute)}svg.ch .c4t{fill:var(--ok)}
+nav.sems a span.cnt{font-weight:600}
+.card{overflow:hidden}
+.f{max-width:100%;overflow-x:auto;overflow-y:hidden}
+</style>
+    <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+    </head>
+    <body>
+    <style>
+.al h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+.al .when{margin:0 0 10px;color:var(--mute);font-size:15px}
+.al .when b{color:var(--ink)}
+.al ol.steps{margin:0 0 10px;padding-left:22px}
+.al ol.steps li{margin:0 0 6px}
+.al .fm{background:var(--soft);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-x:auto}
+.al .trap{margin-top:10px}
+.al .sim{margin-top:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px}
+.grid2 .card{margin:0}
+.flt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 0}
+.flt input{flex:1;min-width:220px;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--panel);color:var(--ink)}
+.flt button{font:inherit;font-weight:600;padding:11px 16px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--panel);color:var(--ink);cursor:pointer}
+.nores{display:none;color:var(--mute);padding:20px 0}
+ul.tf{margin:0;padding-left:20px}ul.tf li{margin:0 0 7px}
+.gen ol{margin:0;padding-left:22px}.gen li{margin:0 0 6px}
+.hid{display:none!important}
+@media print{
+ header.top .row,nav.sems,.flt,.sim{display:none!important}
+ header.top{padding:8px 0!important}
+ .grid2{display:block;columns:2;column-gap:14px}
+ .grid2 .card{break-inside:avoid;margin:0 0 10px;font-size:11px;padding:8px 10px!important;box-shadow:none}
+ .al h3{font-size:13px}.al .when{font-size:10.5px}
+ section.sem{margin:6px 0!important;padding:0!important}
+ .semhead h2{font-size:16px!important}.semhead p{display:none}
+}
+</style>
+<header class="top"><div class="wrap">
+<h1>Шпаргалка: алгоритмы решения задач по микроэкономике</h1>
+<p>Все типы задач курса, от темы 1 до 11. Для каждой: как её узнать по условию, шаги решения, главная ловушка и ссылки на разобранные примеры из ДЗ и экзаменов. Формулы собраны отдельно — в шпаргалке учебника.</p>
+<div class="row"><a class="pri" href="#gen">Общий алгоритм</a><a href="#tf">Тесты верно/неверно</a><a href="textbook.html#cheat" target="_blank" rel="noopener">Шпаргалка формул</a><a href="seminars.html" target="_blank" rel="noopener">Задачи семинаров</a><a href="exam1.html" target="_blank" rel="noopener">Разбор экзамена</a><a href="exam2.html" target="_blank" rel="noopener">Ещё два варианта</a></div>
+<div class="flt"><input id="q" type="search" placeholder="Поиск по шпаргалке: налог, Курно, эластичность…" aria-label="Поиск по шпаргалке"><button type="button" onclick="window.print()">Распечатать</button></div>
+</div></header>
+<nav class="sems" aria-label="Темы"><div class="in">
+<a href="#gen"><b>0</b><span class="cnt">общее</span></a><a href="#k1"><b>1</b><span class="cnt">выбор, ГПВ</span></a><a href="#k2"><b>2</b><span class="cnt">рынок</span></a><a href="#k3"><b>3–4</b><span class="cnt">потребитель</span></a><a href="#k5"><b>5–6</b><span class="cnt">фирма</span></a><a href="#k7"><b>7</b><span class="cnt">конкуренция</span></a><a href="#k8"><b>8</b><span class="cnt">монополия</span></a><a href="#k9"><b>9</b><span class="cnt">монопол. конк.</span></a><a href="#k10"><b>10</b><span class="cnt">олигополия</span></a><a href="#k11"><b>11</b><span class="cnt">факторы</span></a><a href="#tf"><b>Т</b><span class="cnt">тесты</span></a>
+</div></nav>
+<main class="sp">
+<p class="nores" id="nores">Ничего не нашлось. Попробуйте другое слово.</p>
+
+<section class="sem" id="gen">
+<div class="semhead"><div><h2>Общий алгоритм любой задачи</h2><p>Шесть шагов, которые работают почти везде</p></div></div>
+<div class="grid2">
+<article class="card al gen">
+<h3>Шесть шагов</h3>
+<ol>
+<li><b>Кто действует и на каком рынке?</b> Потребитель, конкурентная фирма, монополист, олигополист, работник. От этого зависит условие оптимума.</li>
+<li><b>Что он максимизирует?</b> Полезность при бюджете, прибыль, выручку, налоговые сборы.</li>
+<li><b>Условие оптимума:</b> \(MRS=\frac{p_1}{p_2}\); \(p=MC\); \(MR=MC\); \(MRTS=\frac wv\); \(MRP_L=w\); спрос = предложение.</li>
+<li><b>Проверки:</b> условие второго порядка (\(MC\) пересекает \(MR\) снизу); \(p\ge\min AVC\); неотрицательность цен и объёмов; угловые решения; на каком участке ломаной вы оказались.</li>
+<li><b>Ответ в той форме, в которой спрашивают:</b> \(O(C)\), а не \(C(O)\); «на сколько изменится», а не новое значение.</li>
+<li><b>Проверка на известной точке:</b> подставьте текущий набор, старое равновесие или сумму долей.</li>
+</ol>
+</article>
+<article class="card al gen">
+<h3>Приёмы, которые нужны в каждой теме</h3>
+<ol>
+<li><b>Прямая ↔ обратная функция:</b> \(Q=a-bp\Leftrightarrow p=\frac ab-\frac Qb\). Складывают всегда <b>количества</b>, то есть прямые функции \(Q(p)\).</li>
+<li><b>Линейная функция по двум точкам:</b> наклон \(\frac{\Delta Q}{\Delta p}\), затем свободный член из одной точки.</li>
+<li><b>Из MC в TC:</b> \(TC=FC+\int_0^q MC\,dq\). Из \(TC\) в \(MC\): производная.</li>
+<li><b>Производная степени:</b> \((ax^n)'=nax^{n-1}\). Для \(U=x^\alpha y^\beta\): \(MU_x=\alpha x^{\alpha-1}y^\beta\).</li>
+<li><b>Ломаная:</b> сначала найдите точки излома (пороговые цены), потом решайте на каждом участке и проверяйте, попал ли ответ в свой участок.</li>
+<li><b>Проценты:</b> «упал на 25%» — умножить на 0,75; налог 20% с зарплаты — работник получает \(0{,}8w\).</li>
+</ol>
+</article>
+</div>
+</section>
+
+<!-- ===== Тема 1 ===== -->
+<section class="sem" id="k1">
+<div class="semhead"><div><h2>Тема 1. Выбор, альтернативные издержки, ГПВ</h2><p>Экономическая теория как наука</p></div><a class="book" href="textbook.html#t1" target="_blank" rel="noopener">Глава 1 →</a></div>
+<div class="grid2">
+
+<article class="card al">
+<h3>Альтернативные издержки и выбор «стоит ли?»</h3>
+<p class="when"><b>Узнать:</b> «стоит ли покупать карту», «что выгоднее», «альтернативная стоимость», время человека с зарплатой.</p>
+<ol class="steps">
+<li>Выпишите все варианты действий.</li>
+<li>Для каждого посчитайте <b>явные</b> затраты (деньги) и <b>неявные</b> (упущенный доход: часы × лучшая ставка, проценты на свои деньги).</li>
+<li><b>Уже потраченное</b> (невозвратные издержки) вычеркните: оно одинаково при любом выборе.</li>
+<li>Альтернативные издержки варианта — ценность <b>лучшего из отвергнутых</b>, а не сумма всех.</li>
+<li>Сравните выгоды и издержки. Для порога: выгода = издержки → решите относительно неизвестного.</li>
+</ol>
+<div class="fm">Дисконтная карта: \(0{,}05\cdot\text{траты}\ \ge\ \text{цена карты}\Rightarrow\) траты в месяц \(\ge 200/0{,}05=4000\).</div>
+<p class="trap"><b>Ловушка:</b> учитывать уже потраченные деньги («мы вложили 100 млн, жалко бросать»).</p>
+<p class="sim">Примеры: <a href="seminars.html#s01-7" target="_blank" rel="noopener">ДЗ 1 №7</a>, <a href="seminars.html#s01-8" target="_blank" rel="noopener">ДЗ 1 №8</a>, <a href="seminars.html#s01-9" target="_blank" rel="noopener">ДЗ 1 №9</a>, <a href="seminars.html#s01-11" target="_blank" rel="noopener">ДЗ 1 №11 (Робинзон)</a>, <a href="seminars.html#s09-19" target="_blank" rel="noopener">ДЗ 9–10 №3</a></p>
+</article>
+
+<article class="card al">
+<h3>Деньги во времени: PV и FV</h3>
+<p class="when"><b>Узнать:</b> «вернуть кредит сейчас», «через год», процентная ставка.</p>
+<ol class="steps">
+<li>Сумма через \(t\) лет сегодня стоит \(PV=\frac{FV}{(1+r)^t}\).</li>
+<li>Сегодняшняя сумма через \(t\) лет: \(FV=PV(1+r)^t\).</li>
+<li>Сравнивайте суммы только на один момент времени.</li>
+</ol>
+<div class="fm">9000 через год при 50%: \(PV=\frac{9000}{1{,}5}=6000\).</div>
+<p class="trap"><b>Ловушка:</b> ставку в процентах подставить как 50 вместо 0,5.</p>
+<p class="sim">Примеры: <a href="seminars.html#s01-10" target="_blank" rel="noopener">ДЗ 1 №10</a>; NPV проектов — в теме 11.</p>
+</article>
+
+<article class="card al">
+<h3>Линейная ГПВ (альтернативные издержки постоянны)</h3>
+<p class="when"><b>Узнать:</b> «альтернативная стоимость неизменна», дана текущая точка, просят уравнение ГПВ.</p>
+<ol class="steps">
+<li>Альтернативная стоимость \(1X=k\cdot Y\) — это наклон: \(Y=Y_{\max}-kX\).</li>
+<li>Точка на оси \(Y\): \(Y_{\max}=Y_0+kX_0\). Точка на оси \(X\): \(X_{\max}=X_0+Y_0/k\).</li>
+<li>Выразите ту переменную, которую просят: \(X=X_{\max}-\frac1kY\).</li>
+<li>Укажите область: \(0\le Y\le Y_{\max}\).</li>
+<li>Проверьте текущую точку \((X_0;Y_0)\).</li>
+</ol>
+<div class="fm">15 огурцов, 30 свеклы, 1 О = 2 С: \(O=30-0{,}5C\).</div>
+<p class="trap"><b>Ловушка:</b> выразить не ту переменную или перевернуть наклон: 1 т \(Y\) стоит \(\frac1k\) т \(X\), а не \(k\).</p>
+<p class="sim">Примеры: <a href="seminars.html#s01-16" target="_blank" rel="noopener">ДЗ 1 №16</a>, <a href="exam1.html#e2" target="_blank" rel="noopener">экзамен, зад. 2</a>, <a href="exam2.html#v1-2" target="_blank" rel="noopener">В1-2</a>, <a href="exam2.html#v2-7" target="_blank" rel="noopener">В2-7</a></p>
+</article>
+
+<article class="card al">
+<h3>Ломаная ГПВ из нескольких производителей; сравнительное преимущество</h3>
+<p class="when"><b>Узнать:</b> два поля, два работника, две страны с разной производительностью.</p>
+<ol class="steps">
+<li>Для каждого посчитайте альтернативную стоимость 1 ед. \(X\) в единицах \(Y\).</li>
+<li>У кого она <b>меньше</b>, у того сравнительное преимущество в \(X\). У другого — в \(Y\).</li>
+<li>Стройте от точки «всё в \(Y\)»: первым переключается на \(X\) тот, у кого \(X\) дешевле. Когда он полностью перешёл на \(X\), получается излом. Дальше переключается второй.</li>
+<li>Запишите уравнение каждого участка и его границы.</li>
+<li>Для торговли: выгодные условия обмена лежат <b>между</b> альтернативными стоимостями сторон.</li>
+</ol>
+<p class="trap"><b>Ловушка:</b> путать абсолютное и сравнительное преимущество. Торговля выгодна, даже если одна страна лучше во всём.</p>
+<p class="sim">Примеры: <a href="seminars.html#s01-5" target="_blank" rel="noopener">ДЗ 1 №5</a>, <a href="seminars.html#s01-14" target="_blank" rel="noopener">ДЗ 1 №14</a>, <a href="seminars.html#s01-15" target="_blank" rel="noopener">ДЗ 1 №15</a>, <a href="seminars.html#s01-17" target="_blank" rel="noopener">ДЗ 1 №17 (колл-центр)</a></p>
+</article>
+</div>
+</section>
+
+<!-- ===== Тема 2 ===== -->
+<section class="sem" id="k2">
+<div class="semhead"><div><h2>Тема 2. Спрос, предложение, налоги, эластичность</h2><p>Спрос, предложение и их взаимодействие</p></div><a class="book" href="textbook.html#t2" target="_blank" rel="noopener">Глава 2 →</a></div>
+<div class="grid2">
+
+<article class="card al">
+<h3>Рыночный спрос из индивидуальных</h3>
+<p class="when"><b>Узнать:</b> «100 потребителей», «две группы покупателей», дан спрос одного человека.</p>
+<ol class="steps">
+<li>Каждый спрос перепишите в прямом виде \(q(p)\).</li>
+<li>Найдите для каждого максимальную цену (где \(q=0\)): выше неё он не покупает.</li>
+<li>Упорядочьте эти цены. Это точки излома рыночного спроса.</li>
+<li>На каждом участке цен сложите <b>количества</b> тех, кто покупает. \(n\) одинаковых: \(Q=n\cdot q(p)\).</li>
+<li>Запишите ответ по участкам.</li>
+</ol>
+<div class="fm">100 человек с \(p=10-2q\): \(q=5-0{,}5p\Rightarrow Q=500-50p\) (а не \(50-5p\)).</div>
+<p class="trap"><b>Ловушка:</b> складывать обратные функции \(p(q)\) или забыть про излом.</p>
+<p class="sim">Примеры: <a href="seminars.html#s02-4" target="_blank" rel="noopener">ДЗ 2 №1</a>, <a href="seminars.html#s02-5" target="_blank" rel="noopener">ДЗ 2 №2</a>, <a href="exam1.html#e1" target="_blank" rel="noopener">экзамен, зад. 1 (№3)</a></p>
+</article>
+
+<article class="card al">
+<h3>Равновесие и излишки</h3>
+<p class="when"><b>Узнать:</b> «найдите равновесие», «потребительский излишек», изменился доход или число продавцов.</p>
+<ol class="steps">
+<li>\(Q^d(p)=Q^s(p)\Rightarrow p^*\), затем \(Q^*\).</li>
+<li>Если параметр сдвигает кривую (доход, налог, число фирм), перепишите её и решите заново.</li>
+<li>\(CS\) — площадь под спросом над ценой: для прямой \(\frac12(p_{\max}-p^*)Q^*\).</li>
+<li>\(PS\) — площадь над предложением под ценой: \(\frac12(p^*-p_{\min})Q^*\) (если предложение начинается с оси цен).</li>
+<li>Для нелинейного спроса — интеграл \(\int_{p_1}^{p_2}Q(p)\,dp\).</li>
+</ol>
+<p class="trap"><b>Ловушка:</b> \(p_{\min}\) у предложения вида \(Q=-100+20p\) равна 5, а не 0. Площадь \(PS\) считается от неё.</p>
+<p class="sim">Примеры: <a href="seminars.html#s02-6" target="_blank" rel="noopener">ДЗ 2 №3</a>, <a href="seminars.html#s02-7" target="_blank" rel="noopener">ДЗ 2 №4</a>, <a href="seminars.html#s02-8" target="_blank" rel="noopener">ДЗ 2 №5</a></p>
+</article>
+
+<article class="card al">
+<h3>Потоварный налог (прямая задача)</h3>
+<p class="when"><b>Узнать:</b> «налог \(t\) руб. с единицы», «акциз», «субсидия». Даны спрос и предложение.</p>
+<ol class="steps">
+<li>Старое равновесие: \(p_0,\ Q_0\).</li>
+<li>Налог на продавцов: продавец получает \(p_s=p_d-t\). Новое предложение: \(Q^s(p_d-t)\).</li>
+<li>\(Q^d(p_d)=Q^s(p_d-t)\Rightarrow p_d\), затем \(p_s=p_d-t\) и \(Q_1\).</li>
+<li>Сборы \(T=t\cdot Q_1\). Бремя: потребителя \(p_d-p_0\), производителя \(p_0-p_s\).</li>
+<li>Чистые потери \(DWL=\frac12\,t\,(Q_0-Q_1)\).</li>
+</ol>
+<div class="fm">Налог на покупателей даёт тот же результат. Субсидия — то же с \(-t\). Бремя больше у менее эластичной стороны.</div>
+<p class="trap"><b>Ловушка:</b> сдвинуть кривую не в ту сторону. Налог на продавца поднимает обратное предложение \(p(Q)\) вверх на \(t\).</p>
+<p class="sim">Примеры: <a href="seminars.html#s03-6" target="_blank" rel="noopener">ДЗ 3 №6</a>, <a href="seminars.html#s12-9" target="_blank" rel="noopener">ДЗ 12 №9 (налог на монополиста)</a></p>
+</article>
+
+<article class="card al">
+<h3>Потоварный налог (обратная задача: восстановить спрос)</h3>
+<p class="when"><b>Узнать:</b> дано только предложение, старый объём и на сколько выросла цена потребителя и упал объём.</p>
+<ol class="steps">
+<li>\(p_0\) — из предложения при \(Q_0\).</li>
+<li>\(Q_1=Q_0\cdot(1-\%)\); \(p_d=p_0+\Delta p\).</li>
+<li>\(p_s\) — из <b>предложения</b> при \(Q_1\). Налог \(t=p_d-p_s\).</li>
+<li>\(T=tQ_1\).</li>
+<li>Спрос через точки \((Q_0;p_0)\) и \((Q_1;p_d)\): наклон \(\frac{\Delta Q}{\Delta p}\), потом свободный член.</li>
+<li>Эластичность в обеих точках: \(e=\frac{\Delta Q}{\Delta p}\cdot\frac pQ\).</li>
+</ol>
+<p class="trap"><b>Ловушка:</b> считать \(p_s=p_0-\Delta p\). Цену продавца берут только с кривой предложения.</p>
+<p class="sim">Примеры: <a href="seminars.html#s03-6" target="_blank" rel="noopener">ДЗ 3 №6</a>, <a href="exam2.html#v1-4" target="_blank" rel="noopener">В1-4</a>, <a href="exam2.html#v2-3" target="_blank" rel="noopener">В2-3</a></p>
+</article>
+
+<article class="card al">
+<h3>Ценовой потолок, пол, минимальная зарплата</h3>
+<p class="when"><b>Узнать:</b> «государство установило максимальную (минимальную) цену», МРОТ.</p>
+<ol class="steps">
+<li>Найдите равновесие \(p^*\).</li>
+<li>Потолок действует, только если \(\bar p&lt;p^*\); пол и МРОТ — если выше \(p^*\). Иначе ничего не меняется.</li>
+<li>Продаётся меньшее из \(Q^d(\bar p)\) и \(Q^s(\bar p)\).</li>
+<li>Дефицит (при потолке) или излишек (при поле, безработица при МРОТ) равен \(|Q^d-Q^s|\).</li>
+</ol>
+<p class="sim">Пример: <a href="seminars.html#s16-7" target="_blank" rel="noopener">ДЗ 16 №1 (МРОТ)</a></p>
+</article>
+
+<article class="card al">
+<h3>Эластичность и выручка</h3>
+<p class="when"><b>Узнать:</b> «эластичность», «максимальная выручка», «на сколько процентов».</p>
+<ol class="steps">
+<li><b>Точечная:</b> \(e=Q'(p)\cdot\frac pQ\). <b>Дуговая</b> (две точки): \(\frac{\Delta Q}{\Delta p}\cdot\frac{p_0+p_1}{Q_0+Q_1}\).</li>
+<li>Через проценты: \(\%\Delta Q=e\cdot\%\Delta p\).</li>
+<li><b>Максимум выручки:</b> \(TR=p\cdot Q(p)\to\max\), то есть \(|e|=1\). Для \(Q=a-bp\) это \(p=\frac a{2b}\).</li>
+<li>Если есть ограничение мощности (мест в зале), проверьте, не меньше ли оно \(Q\) при \(|e|=1\). Если меньше, цену поднимают до заполнения зала.</li>
+<li>Знаки: по доходу \(&gt;0\) — нормальное, \(&lt;0\) — инфериорное; перекрёстная \(&gt;0\) — заменители, \(&lt;0\) — дополнители.</li>
+</ol>
+<p class="trap"><b>Ловушка:</b> у линейного спроса эластичность разная в каждой точке, а наклон один и тот же.</p>
+<p class="sim">Примеры: <a href="seminars.html#s03-4" target="_blank" rel="noopener">ДЗ 3 №4</a>, <a href="seminars.html#s03-5" target="_blank" rel="noopener">ДЗ 3 №5</a>, <a href="seminars.html#s08-8" target="_blank" rel="noopener">ДЗ 8 №9</a>, <a href="seminars.html#s08-9" target="_blank" rel="noopener">ДЗ 8 №10</a>, <a href="seminars.html#s08-10" target="_blank" rel="noopener">ДЗ 8 №11</a>, <a href="seminars.html#s08-11" target="_blank" rel="noopener">ДЗ 8 №12</a></p>
+</article>
+</div>
+</section>
+
+<!-- ===== Тема 3–4 ===== -->
+<section class="sem" id="k3">
+<div class="semhead"><div><h2>Темы 3–4. Потребитель</h2><p>Полезность, бюджет, оптимум, эффекты цены</p></div><a class="book" href="textbook.html#t3" target="_blank" rel="noopener">Главы 3–4 →</a></div>
+<div class="grid2">
+
+<article class="card al">
+<h3>MRS по данным</h3>
+<p class="when"><b>Узнать:</b> «одинаково полезно 8 и 3 или 6 и 4», дано уравнение кривой безразличия.</p>
+<ol class="steps">
+<li>Два набора на одной кривой: \(MRS=\left|\frac{\Delta y}{\Delta x}\right|\). Сколько \(y\) отдаёт за единицу \(x\).</li>
+<li>Уравнение кривой: выразите \(y(x)\), \(MRS=|y'(x)|\).</li>
+<li>Функция полезности: \(MRS=\frac{MU_x}{MU_y}\).</li>
+</ol>
+<p class="trap"><b>Ловушка:</b> «замещения блага 1 благом 2» — смотрите, какое благо отдают, а какое получают.</p>
+<p class="sim">Примеры: <a href="seminars.html#s04-7" target="_blank" rel="noopener">ДЗ 4 №3</a>, <a href="seminars.html#s04-8" target="_blank" rel="noopener">ДЗ 4 №4</a>, <a href="seminars.html#s04-9" target="_blank" rel="noopener">ДЗ 4 №5</a></p>
+</article>
+
+<article class="card al">
+<h3>Оптимум потребителя: Кобб-Дуглас и гладкие функции</h3>
+<p class="when"><b>Узнать:</b> \(U=Ax^\alpha y^\beta\), даны цены и доход, «сколько купит».</p>
+<ol class="steps">
+<li>Найдите \(MU_x\) и \(MU_y\) (производные).</li>
+<li>Условие касания: \(\frac{MU_x}{MU_y}=\frac{p_x}{p_y}\). Отсюда \(y\) через \(x\).</li>
+<li>Подставьте в бюджет \(p_xx+p_yy=I\): найдите \(x\), затем \(y\).</li>
+<li>Если цена меняется — повторите шаги 2–3 с новой ценой и сравните.</li>
+<li>Проверка (только для себя!): \(x=\frac{\alpha}{\alpha+\beta}\cdot\frac I{p_x}\). Множитель \(A\) ни на что не влияет.</li>
+</ol>
+<div class="fm">\(U=2x_o^{0{,}5}x_b^{1{,}5}\): \(MRS=\frac{x_b}{3x_o}=\frac5{10}\Rightarrow x_b=1{,}5x_o\Rightarrow x_o=10,\ x_b=15\).</div>
+<p class="trap"><b>Ловушка:</b> на экзамене решение одной формулой долей не засчитывают — нужен вывод через \(MRS\).</p>
+<p class="sim">Примеры: <a href="seminars.html#s05-4" target="_blank" rel="noopener">ДЗ 5 №2</a>, <a href="seminars.html#s05-6" target="_blank" rel="noopener">ДЗ 5 №4</a>, <a href="seminars.html#s05-7" target="_blank" rel="noopener">ДЗ 5 №5</a>, <a href="exam1.html#e3" target="_blank" rel="noopener">экзамен, зад. 3</a>, <a href="exam2.html#v1-3" target="_blank" rel="noopener">В1-3</a>, <a href="exam2.html#v2-2" target="_blank" rel="noopener">В2-2</a></p>
+</article>
+
+<article class="card al">
+<h3>Заменители, дополнители, квазилинейная функция</h3>
+<p class="when"><b>Узнать:</b> \(U=ax+by\); \(U=\min(ax,by)\); \(U=4\sqrt x+y\).</p>
+<ol class="steps">
+<li><b>Совершенные заменители</b> \(ax+by\): сравните полезность на рубль \(\frac a{p_x}\) и \(\frac b{p_y}\). Весь доход — на благо, где она больше. Если равны — любой набор на бюджетной линии.</li>
+<li><b>Дополнители</b> \(\min(ax,by)\): потребляют в пропорции \(ax=by\). Подставьте в бюджет.</li>
+<li><b>Квазилинейная</b> \(f(x)+y\): из \(f'(x)=\frac{p_x}{p_y}\) найдите \(x\) — он не зависит от дохода. Остаток дохода идёт на \(y\). Если дохода не хватает на этот \(x\), всё уходит на \(x\), а \(y=0\) (угловое решение).</li>
+</ol>
+<p class="trap"><b>Ловушка:</b> применять \(MRS=\frac{p_x}{p_y}\) к заменителям. Касания там нет, решение угловое.</p>
+<p class="sim">Примеры: <a href="seminars.html#s05-8" target="_blank" rel="noopener">ДЗ 5 №6</a>, <a href="seminars.html#s05-9" target="_blank" rel="noopener">ДЗ 5 №7</a>, <a href="seminars.html#s06-8" target="_blank" rel="noopener">ДЗ 6 №1</a>, <a href="seminars.html#s04-10" target="_blank" rel="noopener">ДЗ 4 №6</a></p>
+</article>
+
+<article class="card al">
+<h3>Бюджетная линия и её изменения</h3>
+<p class="when"><b>Узнать:</b> «как изменится бюджетная линия», скидки, налоги, купоны, рост дохода.</p>
+<ol class="steps">
+<li>Точки на осях \(\frac I{p_x}\) и \(\frac I{p_y}\), модуль наклона \(\frac{p_x}{p_y}\) (\(x\) по горизонтали).</li>
+<li>Изменился доход — параллельный сдвиг.</li>
+<li>Изменилась одна цена — поворот вокруг точки на оси другого блага.</li>
+<li>Скидка с какого-то объёма, лимит, натуральная помощь — ломаная: найдите точку излома и наклон каждого участка.</li>
+<li>Все цены и доход умножились на одно число — линия не меняется.</li>
+</ol>
+<p class="sim">Примеры: <a href="seminars.html#s05-1" target="_blank" rel="noopener">ДЗ 5 №1</a>, <a href="seminars.html#s05-3" target="_blank" rel="noopener">ДЗ 5 №1</a></p>
+</article>
+
+<article class="card al">
+<h3>Эффекты замещения и дохода</h3>
+<p class="when"><b>Узнать:</b> «разложите изменение спроса», «эффект замещения по Хиксу / Слуцкому».</p>
+<ol class="steps">
+<li>Старый оптимум A при старых ценах. Полезность \(U_A\).</li>
+<li>Новый оптимум C при новых ценах и том же доходе.</li>
+<li><b>Хикс:</b> точка B на <b>исходной</b> кривой безразличия \(U(x,y)=U_A\), где \(MRS=\) <b>новое</b> отношение цен.</li>
+<li><b>Слуцкий:</b> доход, на который как раз хватает старого набора по новым ценам, \(I'=p_x'x_A+p_yy_A\). B — оптимум при \(I'\) и новых ценах.</li>
+<li>Эффект замещения = B − A, эффект дохода = C − B. Общий = C − A.</li>
+</ol>
+<p class="trap"><b>Ловушка:</b> эффект замещения всегда направлен против изменения цены. Эффект дохода для нормального блага — туда же, для инфериорного — против. Гиффен: эффект дохода перевешивает.</p>
+<p class="sim">Примеры: <a href="seminars.html#s06-10" target="_blank" rel="noopener">ДЗ 6 №3</a>, <a href="seminars.html#s07-2" target="_blank" rel="noopener">ДЗ 7 №2</a>, <a href="seminars.html#s07-7" target="_blank" rel="noopener">ДЗ 7 №2</a></p>
+</article>
+
+<article class="card al">
+<h3>Труд и досуг</h3>
+<p class="when"><b>Узнать:</b> «сколько часов работать», «24 часа в сутках», подоходный налог для работника.</p>
+<ol class="steps">
+<li>Бюджет: потребление \(C=w(24-\ell)+\) нетрудовой доход, где \(\ell\) — досуг.</li>
+<li>Цена досуга — упущенная зарплата \(w\). Оптимум: \(MRS_{\ell,C}=w\).</li>
+<li>Налог \(t\): везде \(w\to(1-t)w\), бюджетная линия поворачивается.</li>
+<li>Рост \(w\): эффект замещения — работать больше, эффект дохода — больше досуга. Отсюда загибающаяся кривая предложения труда.</li>
+</ol>
+<p class="sim">Примеры: <a href="seminars.html#s07-5" target="_blank" rel="noopener">ДЗ 7 №4</a>, <a href="seminars.html#s07-6" target="_blank" rel="noopener">ДЗ 7 №1</a></p>
+</article>
+</div>
+</section>
+
+<!-- ===== Тема 5–6 ===== -->
+<section class="sem" id="k5">
+<div class="semhead"><div><h2>Темы 5–6. Производство и издержки</h2><p>Модель предприятия, затраты и прибыль</p></div><a class="book" href="textbook.html#t5" target="_blank" rel="noopener">Главы 5–6 →</a></div>
+<div class="grid2">
+
+<article class="card al">
+<h3>Производственная функция: MP, AP, эффект масштаба</h3>
+<p class="when"><b>Узнать:</b> дана \(q(L)\) или \(q(K,L)\); «предельный продукт», «производительность», «эффект масштаба».</p>
+<ol class="steps">
+<li>\(AP_L=\frac qL\) (производительность), \(MP_L=\frac{\partial q}{\partial L}\).</li>
+<li>Максимум \(AP\) там, где \(MP=AP\).</li>
+<li>Эффект масштаба: умножьте все факторы на \(\lambda\). Если \(q\to\lambda^kq\): \(k&gt;1\) — возрастающий, \(k=1\) — постоянный, \(k&lt;1\) — убывающий. Для Кобба-Дугласа \(k\) — сумма степеней.</li>
+<li>Закон убывающей отдачи — про рост <b>одного</b> фактора при фиксированных остальных.</li>
+</ol>
+<p class="sim">Примеры: <a href="seminars.html#s08-2" target="_blank" rel="noopener">ДЗ 8 №2</a>, <a href="seminars.html#s08-3" target="_blank" rel="noopener">ДЗ 8 №3</a>, <a href="seminars.html#s08-6" target="_blank" rel="noopener">ДЗ 8 №6</a>, <a href="seminars.html#s08-7" target="_blank" rel="noopener">ДЗ 8 №8</a>, <a href="seminars.html#s08-13" target="_blank" rel="noopener">ДЗ 8 №14</a></p>
+</article>
+
+<article class="card al">
+<h3>Оптимальная комбинация факторов</h3>
+<p class="when"><b>Узнать:</b> даны \(MP_L,MP_K,w,v\) — «что делать фирме»; \(q(K,L)\) и цены факторов — «минимальные издержки выпуска \(q\)».</p>
+<ol class="steps">
+<li>Сравните отдачу на рубль \(\frac{MP_L}{w}\) и \(\frac{MP_K}{v}\). Больше нанимают тот фактор, у которого она выше, пока они не сравняются.</li>
+<li>Долгосрочный период: \(MRTS=\frac{MP_L}{MP_K}=\frac wv\Rightarrow K(L)\).</li>
+<li>Подставьте в \(q(K,L)=q_0\), найдите \(L\) и \(K\).</li>
+<li>\(TC=wL+vK\), \(AC=\frac{TC}{q}\).</li>
+<li>Краткосрочный период: \(K\) зафиксирован, \(L\) находят из \(q(\bar K,L)=q_0\). Издержки не ниже долгосрочных.</li>
+</ol>
+<p class="sim">Примеры: <a href="seminars.html#s09-28" target="_blank" rel="noopener">ДЗ 9–10 №12</a>, <a href="seminars.html#s09-29" target="_blank" rel="noopener">ДЗ 9–10 №13</a></p>
+</article>
+
+<article class="card al">
+<h3>Функции издержек</h3>
+<p class="when"><b>Узнать:</b> дана \(TC\), \(MC\) или \(AC\) — «найдите FC, AVC, TC».</p>
+<ol class="steps">
+<li>\(FC=TC(0)\) — слагаемое без \(q\). \(VC=TC-FC\).</li>
+<li>\(AFC=\frac{FC}q,\ AVC=\frac{VC}q,\ AC=\frac{TC}q,\ MC=TC'\).</li>
+<li>Из \(MC\) в \(TC\): \(TC=FC+\int MC\,dq\).</li>
+<li>Из \(AC\) и \(AVC\): \(FC=(AC-AVC)\cdot q\).</li>
+<li>\(\min AVC\): \(AVC'=0\) или \(MC=AVC\). Так же \(\min AC\). MC пересекает обе кривые в их минимумах.</li>
+</ol>
+<p class="trap"><b>Ловушка:</b> \(TC\ne MC\cdot q\). И у \(AFC\) нет минимума — она всё время убывает.</p>
+<p class="sim">Примеры: <a href="seminars.html#s09-20" target="_blank" rel="noopener">ДЗ 9–10 №4</a>, <a href="seminars.html#s09-21" target="_blank" rel="noopener">ДЗ 9–10 №5</a>, <a href="seminars.html#s09-22" target="_blank" rel="noopener">ДЗ 9–10 №6</a>, <a href="seminars.html#s09-26" target="_blank" rel="noopener">ДЗ 9–10 №10</a></p>
+</article>
+
+<article class="card al">
+<h3>Прибыль: бухгалтерская и экономическая</h3>
+<p class="when"><b>Узнать:</b> «бухгалтерская/экономическая прибыль», упущенная зарплата владельца, свой капитал.</p>
+<ol class="steps">
+<li>Бухгалтерская = выручка − явные издержки (включая амортизацию).</li>
+<li>Неявные: зарплата, которую владелец получал бы по найму; проценты на свои вложенные деньги; аренда своего помещения.</li>
+<li>Экономическая = бухгалтерская − неявные издержки. Если она равна 0, это «нормальная прибыль».</li>
+<li>Расширять ли выпуск: сравнивайте \(MR\) и \(MC\), а не \(AC\).</li>
+</ol>
+<p class="sim">Примеры: <a href="seminars.html#s09-25" target="_blank" rel="noopener">ДЗ 9–10 №9</a>, <a href="seminars.html#s09-27" target="_blank" rel="noopener">ДЗ 9–10 №11</a>, <a href="seminars.html#s09-19" target="_blank" rel="noopener">ДЗ 9–10 №3</a></p>
+</article>
+</div>
+</section>
+
+<!-- ===== Тема 7 ===== -->
+<section class="sem" id="k7">
+<div class="semhead"><div><h2>Тема 7. Совершенная конкуренция</h2><p>Фирма-ценополучатель и отрасль</p></div><a class="book" href="textbook.html#t7" target="_blank" rel="noopener">Глава 7 →</a></div>
+<div class="grid2">
+
+<article class="card al">
+<h3>Фирма в краткосрочном периоде</h3>
+<p class="when"><b>Узнать:</b> «совершенно конкурентная», дана цена и \(TC\); «сколько произведёт», «закроется ли».</p>
+<ol class="steps">
+<li>\(MR=p\). Условие: \(p=MC(q)\Rightarrow q\). Берите возрастающий участок \(MC\).</li>
+<li>Найдите \(\min AVC\). Если \(p&lt;\min AVC\) — \(q=0\), фирма закрывается.</li>
+<li>Прибыль \(\Pi=(p-AC)\cdot q=TR-TC\).</li>
+<li>Убыток допустим в краткосрочном периоде, если он меньше \(FC\) (то есть \(p\ge AVC\)).</li>
+<li>Диапазон закрытия: \(p&lt;\min AVC\). Для кубической \(TC\) минимум ищите через \(AVC'=0\).</li>
+</ol>
+<p class="trap"><b>Ловушка:</b> брать \(MR\) из рыночного спроса. Для конкурентной фирмы \(MR=p\).</p>
+<p class="sim">Примеры: <a href="seminars.html#s11-6" target="_blank" rel="noopener">ДЗ 11 №6</a>, <a href="seminars.html#s11-7" target="_blank" rel="noopener">ДЗ 11 №7</a>, <a href="seminars.html#s11-2" target="_blank" rel="noopener">ДЗ 11 №2–4</a></p>
+</article>
+
+<article class="card al">
+<h3>Предложение фирмы и отрасли</h3>
+<p class="when"><b>Узнать:</b> «выведите уравнение рыночного предложения», \(n\) одинаковых фирм или фирмы двух типов.</p>
+<ol class="steps">
+<li>Для каждого типа: \(p=MC\Rightarrow q(p)\), действует при \(p\ge\min AVC\).</li>
+<li>Умножьте на число фирм каждого типа.</li>
+<li>Пороговые цены (\(\min AVC\) разных типов) делят ось цен на участки. На каждом сложите тех, кто работает.</li>
+<li>С рыночным спросом: решите на верхнем участке и проверьте, что цена в него попала. Если нет — перейдите к нижнему.</li>
+<li>Выпуск каждого типа — из его \(q(p)\) при найденной цене. Проверьте: сумма = \(Q\).</li>
+<li>Эластичность предложения: \(e=q'(p)\cdot\frac pq\).</li>
+</ol>
+<p class="trap"><b>Ловушка:</b> если цена равна \(\min AVC\) какого-то типа, эти фирмы выпускают 0.</p>
+<p class="sim">Примеры: <a href="seminars.html#s11-9" target="_blank" rel="noopener">ДЗ 11 №9</a>, <a href="seminars.html#s11-10" target="_blank" rel="noopener">ДЗ 11 №10</a>, <a href="seminars.html#s11-8" target="_blank" rel="noopener">ДЗ 11 №8</a>, <a href="exam2.html#v1-6" target="_blank" rel="noopener">В1-6</a>, <a href="exam2.html#v2-4" target="_blank" rel="noopener">В2-4</a></p>
+</article>
+
+<article class="card al">
+<h3>Число фирм при заданной цене</h3>
+<p class="when"><b>Узнать:</b> «сколько таксистов (фирм) будет работать», дана рыночная цена.</p>
+<ol class="steps">
+<li>Рыночный спрос при этой цене: \(Q=Q^d(p)\) (сначала соберите его из индивидуальных).</li>
+<li>Выпуск одной фирмы: \(p=MC\Rightarrow q\). Проверьте \(p\ge\min AVC\).</li>
+<li>\(n=\frac Qq\).</li>
+</ol>
+<p class="sim">Примеры: <a href="exam1.html#e4" target="_blank" rel="noopener">экзамен, зад. 4 (такси)</a>, <a href="seminars.html#s11-5" target="_blank" rel="noopener">ДЗ 11 №5</a></p>
+</article>
+
+<article class="card al">
+<h3>Долгосрочное равновесие</h3>
+<p class="when"><b>Узнать:</b> «в долгосрочном периоде», «свободный вход и выход», «сколько фирм останется».</p>
+<ol class="steps">
+<li>Цена равна минимуму средних издержек: найдите \(q^*\) из \(AC'=0\) (или \(MC=AC\)), затем \(p^*=AC(q^*)\).</li>
+<li>Рыночный объём: \(Q=Q^d(p^*)\).</li>
+<li>Число фирм: \(n=\frac Q{q^*}\). Если не целое — обсудите округление (обычно вниз).</li>
+<li>Экономическая прибыль каждой фирмы равна 0.</li>
+</ol>
+<p class="sim">Примеры: <a href="seminars.html#s11-12" target="_blank" rel="noopener">ДЗ 11 №12 (эскимосы)</a>, <a href="seminars.html#s11-11" target="_blank" rel="noopener">ДЗ 11 №11 (такси, графически)</a></p>
+</article>
+</div>
+</section>
+
+<!-- ===== Тема 8 ===== -->
+<section class="sem" id="k8">
+<div class="semhead"><div><h2>Тема 8. Монополия</h2><p>Рыночная власть</p></div><a class="book" href="textbook.html#t8" target="_blank" rel="noopener">Глава 8 →</a></div>
+<div class="grid2">
+
+<article class="card al">
+<h3>Максимизация прибыли монополиста</h3>
+<p class="when"><b>Узнать:</b> «монополист», спрос на продукцию фирмы убывает (\(p=a-bq\)).</p>
+<ol class="steps">
+<li>Обратный спрос \(p(q)\). \(TR=p(q)\cdot q\), \(MR=TR'\). Для прямой \(MR=a-2bq\).</li>
+<li>\(MR=MC\Rightarrow q^*\).</li>
+<li>Цена — со <b>спроса</b>: \(p^*=p(q^*)\), не с \(MC\).</li>
+<li>\(\Pi=TR-TC\) — с учётом \(FC\). Если дана \(MC\), восстановите \(TC\) интегралом.</li>
+<li>Проверки: \(MC\) пересекает \(MR\) снизу (наклон \(MC\) больше наклона \(MR\)) — важно, когда \(MC\) убывают; \(p\ge AVC\); \(p&gt;0\).</li>
+<li>Табличный спрос: посчитайте \(TR\) и \(MR\) по строкам и выпускайте, пока \(MR\ge MC\).</li>
+</ol>
+<div class="fm">Индекс Лернера: \(L=\frac{p-MC}p=-\frac1e\). Монополист всегда на эластичном участке спроса (\(|e|&gt;1\)).</div>
+<p class="trap"><b>Ловушка:</b> путать максимум выручки (\(MR=0\), \(|e|=1\)) с максимумом прибыли (\(MR=MC\)).</p>
+<p class="sim">Примеры: <a href="seminars.html#s12-2" target="_blank" rel="noopener">ДЗ 12 №2</a>, <a href="seminars.html#s12-3" target="_blank" rel="noopener">ДЗ 12 №3</a>, <a href="seminars.html#s12-4" target="_blank" rel="noopener">ДЗ 12 №4</a>, <a href="seminars.html#s12-5" target="_blank" rel="noopener">ДЗ 12 №5</a>, <a href="seminars.html#s12-6" target="_blank" rel="noopener">ДЗ 12 №6</a>, <a href="exam2.html#v1-5" target="_blank" rel="noopener">В1-5</a>, <a href="exam2.html#v2-6" target="_blank" rel="noopener">В2-6</a></p>
+</article>
+
+<article class="card al">
+<h3>Налоги на монополиста</h3>
+<p class="when"><b>Узнать:</b> «налог \(t\) на единицу», «максимум налоговых сборов», «аккордный налог».</p>
+<ol class="steps">
+<li><b>Потоварный:</b> \(MR=MC+t\Rightarrow q(t)\), цена со спроса.</li>
+<li><b>Максимум сборов:</b> \(T(t)=t\cdot q(t)\to\max\): \(T'(t)=0\).</li>
+<li><b>Заданные сборы:</b> \(t\cdot q(t)=T_0\) — квадратное уравнение, берите нужный корень (обычно меньший \(t\)).</li>
+<li><b>Аккордный</b> (или налог на прибыль): \(q\) и \(p\) не меняются, прибыль уменьшается на сумму налога. Проверьте, что она не стала отрицательной.</li>
+</ol>
+<p class="sim">Пример: <a href="seminars.html#s12-9" target="_blank" rel="noopener">ДЗ 12 №9</a></p>
+</article>
+
+<article class="card al">
+<h3>Ценовая дискриминация</h3>
+<p class="when"><b>Узнать:</b> разные группы покупателей (взрослые и дети), «назначить разные цены».</p>
+<ol class="steps">
+<li><b>3-й степени:</b> для каждой группы своя \(MR_i\). Условие \(MR_1=MR_2=MC\). При постоянных \(MC\) — каждый рынок отдельно: \(MR_i=MC\).</li>
+<li>Цены — со своих спросов. Выше цена там, где спрос менее эластичен.</li>
+<li>Для сравнения с единой ценой сложите спросы (горизонтально, с изломом) и решите как обычную монополию.</li>
+<li><b>1-й степени</b> (каждый платит максимум): выпуск там, где спрос = \(MC\), прибыль равна всей площади под спросом над \(MC\).</li>
+</ol>
+<p class="sim">Пример: <a href="seminars.html#s12-8" target="_blank" rel="noopener">ДЗ 12 №8 (театр)</a></p>
+</article>
+
+<article class="card al">
+<h3>Монополист и открытие мировой торговли</h3>
+<p class="when"><b>Узнать:</b> «страна начинает торговать», «мировая цена», единственная фирма в стране.</p>
+<ol class="steps">
+<li>Автаркия: обычная монополия, \(MR=MC\).</li>
+<li>После открытия по мировой цене \(p_w\) фирма продать дороже не может, а по \(p_w\) продаст сколько угодно: её \(MR=p_w\).</li>
+<li>Выпуск: \(p_w=MC\Rightarrow q\).</li>
+<li>Потребление внутри: \(Q^d(p_w)\).</li>
+<li>\(q&gt;Q^d\) — экспорт \(q-Q^d\); \(q&lt;Q^d\) — импорт.</li>
+<li>Сравните излишки и прибыль до и после.</li>
+</ol>
+<p class="trap"><b>Ловушка:</b> приравнивать \(p_w\) к \(MR\) из спроса (\(a-2bq=p_w\)). Направление торговли определяет конкурентная цена автаркии (спрос = MC), а не монопольная.</p>
+<p class="sim">Примеры: <a href="seminars.html#s12-7" target="_blank" rel="noopener">ДЗ 12 №7 (мячи)</a>, <a href="exam1.html#e5" target="_blank" rel="noopener">экзамен, зад. 5 (цемент)</a></p>
+</article>
+</div>
+</section>
+
+<!-- ===== Тема 9 ===== -->
+<section class="sem" id="k9">
+<div class="semhead"><div><h2>Тема 9. Монополистическая конкуренция</h2><p>Короткий и длинный период</p></div><a class="book" href="textbook.html#t9" target="_blank" rel="noopener">Глава 9 →</a></div>
+<div class="grid2">
+
+<article class="card al">
+<h3>Рынок с N фирмами; долгосрочное равновесие</h3>
+<p class="when"><b>Узнать:</b> «монополистическая конкуренция», спрос фирмы зависит от \(N\), «сколько фирм в долгосрочном периоде».</p>
+<ol class="steps">
+<li>Краткосрочный период — как монополия: \(MR=MC\Rightarrow q(N)\), \(p(N)\) со спроса.</li>
+<li>\(\Pi(N)=p\cdot q-TC\).</li>
+<li>Долгосрочный: входят, пока \(\Pi&gt;0\), значит, \(\Pi(N)=0\Rightarrow N\).</li>
+<li>Проверка: \(p=AC\) и наклон спроса равен наклону \(AC\) (касание).</li>
+<li>Рост \(N\) сдвигает спрос каждой фирмы влево (вниз).</li>
+</ol>
+<div class="fm">Итог: \(MR=MC\), \(p=AC&gt;MC\), выпуск левее \(\min AC\) — избыточные мощности.</div>
+<p class="sim">Примеры: <a href="seminars.html#s13-8" target="_blank" rel="noopener">ДЗ 13 №7</a>, <a href="exam2.html#v2-5" target="_blank" rel="noopener">В2-5</a></p>
+</article>
+
+<article class="card al">
+<h3>Проверка по данным и индекс Лернера</h3>
+<p class="when"><b>Узнать:</b> даны \(p\), \(MC\), \(ATC\) — «максимизирует ли фирма прибыль?», «найдите рыночную власть».</p>
+<ol class="steps">
+<li>Максимум прибыли только при \(MR=MC\). Если \(MR&gt;MC\) — расширять выпуск, если меньше — сокращать.</li>
+<li>Знак прибыли: \(p\) против \(ATC\). В долгосрочном периоде должно быть \(p=ATC\).</li>
+<li>Лернер \(L=\frac{p-MC}p\): \(L=0\) — нет власти, \(L&gt;0\) — есть.</li>
+</ol>
+<p class="sim">Примеры: <a href="seminars.html#s13-6" target="_blank" rel="noopener">ДЗ 13 №5</a>, <a href="seminars.html#s13-7" target="_blank" rel="noopener">ДЗ 13 №6</a>, <a href="exam1.html#e6" target="_blank" rel="noopener">экзамен, зад. 6</a></p>
+</article>
+</div>
+</section>
+
+<!-- ===== Тема 10 ===== -->
+<section class="sem" id="k10">
+<div class="semhead"><div><h2>Тема 10. Олигополия и теория игр</h2><p>Матрицы, картели, Курно</p></div><a class="book" href="textbook.html#t10" target="_blank" rel="noopener">Глава 10 →</a></div>
+<div class="grid2">
+
+<article class="card al">
+<h3>Платёжная матрица: доминирование и Нэш</h3>
+<p class="when"><b>Узнать:</b> таблица выигрышей двух игроков.</p>
+<ol class="steps">
+<li>Для каждого хода соперника отметьте лучший ответ первого игрока (подчеркните его выигрыш). Затем то же для второго.</li>
+<li><b>Доминирующая стратегия</b> — лучшая при любом ходе соперника. Доказывайте сравнением чисел.</li>
+<li><b>Равновесие Нэша</b> — клетка, где подчёркнуты оба выигрыша. Их может быть несколько или ни одной (в чистых стратегиях).</li>
+<li>Сравните с клеткой, где сумма выигрышей больше. Если она лучше для обоих, но не равновесие — это дилемма заключённых.</li>
+<li>Последовательная игра: обратная индукция — сначала лучший ответ того, кто ходит последним.</li>
+</ol>
+<p class="sim">Примеры: <a href="seminars.html#s14-4" target="_blank" rel="noopener">ДЗ 14 №4</a>, <a href="seminars.html#s14-5" target="_blank" rel="noopener">ДЗ 14 №5</a>, <a href="seminars.html#s14-6" target="_blank" rel="noopener">ДЗ 14 №6</a>, <a href="seminars.html#s14-7" target="_blank" rel="noopener">ДЗ 14 №7</a>, <a href="exam1.html#e7" target="_blank" rel="noopener">экзамен, зад. 7</a></p>
+</article>
+
+<article class="card al">
+<h3>Картель и сравнение рыночных структур</h3>
+<p class="when"><b>Узнать:</b> табличный спрос, постоянные \(MC\), «конкуренция, монополия, картель, нарушение квоты».</p>
+<ol class="steps">
+<li>Конкуренция: \(p=MC\), объём со спроса.</li>
+<li>Монополия или картель: по строкам считайте \((p-MC)\cdot Q\) и выберите максимум. Квоты — делят объём.</li>
+<li>Нарушение: один участник добавляет шаг выпуска. Пересчитайте цену и его прибыль. Если она выросла — стимул нарушать есть, картель неустойчив.</li>
+</ol>
+<p class="sim">Примеры: <a href="seminars.html#s14-2" target="_blank" rel="noopener">ДЗ 14 №2 (бриллианты)</a>, <a href="seminars.html#s14-3" target="_blank" rel="noopener">ДЗ 14 №3 (ОПЕК)</a></p>
+</article>
+
+<article class="card al">
+<h3>Курно, Штакельберг, Бертран</h3>
+<p class="when"><b>Узнать:</b> две фирмы, спрос \(p=a-b(q_1+q_2)\), одинаковые \(MC=c\).</p>
+<ol class="steps">
+<li><b>Курно:</b> прибыль первой \(\Pi_1=(a-b(q_1+q_2))q_1-cq_1\). Производная по \(q_1\) = 0 даёт функцию реакции \(q_1=\frac{a-c}{2b}-\frac{q_2}2\).</li>
+<li>Симметрия \(q_1=q_2\Rightarrow q_i=\frac{a-c}{3b}\). Для \(n\) фирм: \(\frac{a-c}{(n+1)b}\).</li>
+<li><b>Штакельберг:</b> подставьте реакцию последователя в прибыль лидера, максимизируйте по \(q_L\): \(q_L=\frac{a-c}{2b}\), \(q_F=\frac{a-c}{4b}\).</li>
+<li><b>Бертран</b> (конкуренция ценами, однородный товар): \(p=MC\).</li>
+<li>Сравнение выпуска: Бертран = конкуренция &gt; Штакельберг &gt; Курно &gt; монополия (картель).</li>
+</ol>
+<p class="sim">Разбор с графиком: <a href="textbook.html#cur" target="_blank" rel="noopener">учебник, кривые реакции</a></p>
+</article>
+</div>
+</section>
+
+<!-- ===== Тема 11 ===== -->
+<section class="sem" id="k11">
+<div class="semhead"><div><h2>Тема 11. Рынки факторов производства</h2><p>Труд, капитал, инвестиции</p></div><a class="book" href="textbook.html#t11" target="_blank" rel="noopener">Глава 11 →</a></div>
+<div class="grid2">
+
+<article class="card al">
+<h3>Спрос фирмы на труд</h3>
+<p class="when"><b>Узнать:</b> дана \(q(L)\), \(AP_L\) или \(MP_L\), цена товара и зарплата; «сколько работников наймёт».</p>
+<ol class="steps">
+<li>Если дан \(AP_L\): \(q=AP_L\cdot L\), потом \(MP_L=q'\).</li>
+<li>Условие найма: \(MRP_L=MR\cdot MP_L=w\). Если рынок товара конкурентный: \(p\cdot MP_L=w\).</li>
+<li>Решите относительно \(L\). Берите участок, где \(MP_L\) убывает.</li>
+<li>Выпуск: \(q(L^*)\).</li>
+</ol>
+<div class="fm">Если дана \(TR=80q\), то \(p=80\).</div>
+<p class="sim">Примеры: <a href="seminars.html#s16-5" target="_blank" rel="noopener">ДЗ 16 №5</a>, <a href="seminars.html#s16-9" target="_blank" rel="noopener">ДЗ 16 №3</a>, <a href="seminars.html#s16-10" target="_blank" rel="noopener">ДЗ 16 №4</a>, <a href="seminars.html#s16-11" target="_blank" rel="noopener">ДЗ 16 №5</a></p>
+</article>
+
+<article class="card al">
+<h3>Подоходный налог на рынке труда</h3>
+<p class="when"><b>Узнать:</b> \(L^d(w)\), \(L^s(w)\), «подоходный налог \(x\%\) от зарплаты работника».</p>
+<ol class="steps">
+<li>Равновесие до налога: \(L^d=L^s\Rightarrow w_0,L_0\).</li>
+<li>Работник получает \((1-x)w\), поэтому \(L^s_{new}(w)=L^s\big((1-x)w\big)\). Кривая <b>поворачивается</b>.</li>
+<li>\(L^d(w)=L^s_{new}(w)\Rightarrow w\) (платит фирма), \(L_1\).</li>
+<li>На руки работнику \((1-x)w\). Изменение занятости \(L_1-L_0\).</li>
+<li>Сборы \(T=x\cdot w\cdot L_1\). Проверка клином: \(w-(1-x)w\).</li>
+</ol>
+<div class="fm">Фиксированный налог \(T\) с часа: \(L^s(w-T)\) — кривая сдвигается параллельно.</div>
+<p class="trap"><b>Ловушка:</b> посчитать налог по старой зарплате как фиксированную сумму и вычесть её.</p>
+<p class="sim">Примеры: <a href="seminars.html#s16-8" target="_blank" rel="noopener">ДЗ 16 №2</a>, <a href="exam1.html#e8" target="_blank" rel="noopener">экзамен, зад. 8</a>, <a href="exam2.html#v1-8" target="_blank" rel="noopener">В1-8</a>, <a href="exam2.html#v2-8" target="_blank" rel="noopener">В2-8</a></p>
+</article>
+
+<article class="card al">
+<h3>NPV и инвестиционные решения</h3>
+<p class="when"><b>Узнать:</b> «стоит ли осуществлять проект», вложение сейчас и доходы по годам, процентная ставка.</p>
+<ol class="steps">
+<li>\(NPV=-I_0+\sum_t\frac{CF_t}{(1+r)^t}\).</li>
+<li>\(NPV&gt;0\) — проект выгоден (окупается с учётом ставки); \(&lt;0\) — нет.</li>
+<li>При другой ставке пересчитайте. Чем выше \(r\), тем меньше NPV, тем меньше инвестиций — отсюда убывающий спрос на капитал.</li>
+<li>Бессрочный доход \(R\) в год стоит \(\frac Rr\) (цена земли, облигации-консоли).</li>
+</ol>
+<p class="sim">Примеры: <a href="seminars.html#s16-13" target="_blank" rel="noopener">ДЗ 16 №7</a>, <a href="seminars.html#s16-6" target="_blank" rel="noopener">ДЗ 16 №6</a></p>
+</article>
+
+<article class="card al">
+<h3>Эластичность спроса на труд</h3>
+<p class="when"><b>Узнать:</b> дан \(w(L)\) или \(L(w)\), «эластичность по зарплате».</p>
+<ol class="steps">
+<li>Перепишите в виде \(L(w)\).</li>
+<li>\(e=L'(w)\cdot\frac wL\) в нужной точке.</li>
+</ol>
+<p class="sim">Пример: <a href="seminars.html#s16-12" target="_blank" rel="noopener">ДЗ 16 №6</a></p>
+</article>
+</div>
+</section>
+
+<!-- ===== Тесты ===== -->
+<section class="sem" id="tf">
+<div class="semhead"><div><h2>Тесты «верно/неверно»: как решать и частые ловушки</h2><p>На экзамене это 15 баллов</p></div></div>
+<div class="grid2">
+<article class="card al">
+<h3>Алгоритм</h3>
+<ol class="steps">
+<li>Найдите в утверждении ключевое понятие и вспомните точное определение.</li>
+<li>Слова «все», «всегда», «никогда», «только» — ищите контрпример. Один контрпример — «Нет».</li>
+<li>Проверьте, не перепутаны ли пары: краткосрочный / долгосрочный, AVC / AC / AFC, исходная / новая кривая, абсолютное / сравнительное.</li>
+<li>Если есть числа — пересчитайте их сами.</li>
+<li>Ставьте ровно одну отметку в строке.</li>
+</ol>
+</article>
+<article class="card al">
+<h3>Частые ловушки</h3>
+<ul class="tf">
+<li>Экономические блага всегда ограничены; неограниченные — свободные блага.</li>
+<li>Альтернативные издержки хранения наличных <b>растут</b> с ростом ставки.</li>
+<li>Невозвратные издержки на решение не влияют.</li>
+<li>Рост ресурсов, мигранты, технологии — КПВ сдвигается вправо.</li>
+<li>Сравнительного преимущества достаточно для выгодной торговли.</li>
+<li>Рыночный спрос — сумма количеств, а не цен.</li>
+<li>Любое благо Гиффена — инфериорное, но не наоборот.</li>
+<li>Рост дохода — параллельный сдвиг бюджетной линии, не поворот.</li>
+<li>Эффект замещения — вдоль <b>исходной</b> кривой безразличия.</li>
+<li>Вдоль кривой безразличия полезность не меняется.</li>
+<li>Все факторы в одной пропорции — эффект масштаба, не закон убывающей отдачи.</li>
+<li>Закрытие: краткосрочно \(p&lt;\min AVC\), долгосрочно \(p&lt;\min AC\). У \(AFC\) минимума нет.</li>
+<li>Естественная монополия: \(LAC\) убывают на всём объёме спроса.</li>
+<li>Монополист работает на эластичном участке спроса; кривой предложения у него нет.</li>
+<li>Лернер \(&gt;0\) — рыночная власть есть.</li>
+<li>\(NPV&gt;0\) — проект окупается.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<footer class="sf">Шпаргалка составлена по лекциям (темы 1–11), домашним заданиям к семинарам №1–16 и разобранным экзаменационным вариантам. Формулы — в шпаргалке учебника, подробные решения — на страницах семинаров и разборов экзамена.</footer>
+</main>
+<script>
+(function(){var q=document.getElementById('q');if(!q)return;
+q.addEventListener('input',function(){var t=q.value.trim().toLowerCase();var any=false;
+document.querySelectorAll('main section.sem').forEach(function(s){var vis=0;
+s.querySelectorAll('article.card').forEach(function(c){var ok=!t||c.textContent.toLowerCase().indexOf(t)>=0;c.classList.toggle('hid',!ok);if(ok)vis++;});
+s.classList.toggle('hid',vis===0);if(vis)any=true;});
+document.getElementById('nores').style.display=any?'none':'block';});})();
+</script>
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+    </body>
+    </html>
