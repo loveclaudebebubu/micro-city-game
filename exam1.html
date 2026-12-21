@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Микроэкономика: разбор экзамена, вариант 1</title>
+<meta name="claude:search" content="Разбор экзаменационного варианта 1 по микроэкономике: 8 заданий на 100 баллов — верно/неверно, граница производственных возможностей, оптимум потребителя Кобба-Дугласа, число фирм на конкурентном рынке такси, монополия и открытие внешней торговли цементом, индекс Лернера, равновесие Нэша для Омана и Кувейта, подоходный налог на рынке труда. Условия, решения по шагам, графики и разбор ошибок проверенной работы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#161412,#ece8e2);
+--mute:light-dark(#5d5750,#a9a199);--line:light-dark(#cfcac2,#3a3531);--acc:light-dark(#c8371e,#ef5f44);
+--acc2:light-dark(#1d5c8f,#6fb0e8);--soft:light-dark(#f4f1ec,#2a2622);--ok:light-dark(#1f7a4d,#5cc690);--warn:light-dark(#fbeae5,#3a211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(34px,6vw,54px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:23px;font-weight:700;margin:42px 0 12px}
+h4{font-size:18px;margin:26px 0 8px}
+p{margin:0 0 14px}
+ul,ol{padding-left:22px;margin:0 0 14px}li{margin:4px 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.col{max-width:800px;margin:0 auto}
+/* hero */
+.hero{background:var(--acc);color:#fff;padding:34px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:19px;max-width:520px;opacity:.95;margin-top:16px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;font-size:16px;cursor:pointer;background:none;color:inherit;font-family:inherit}
+.btn.fill{background:#fff;color:#c8371e;border-color:#fff}
+.btn:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.heroviz{background:#fff;color:#161412;border-radius:18px;padding:16px 16px 12px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
+.heroviz svg{width:100%;height:300px;display:block}
+.heroviz .cap{font-size:14px;color:#5d5750;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 16px;margin-top:8px}
+.ctrls label{font-size:14px;display:flex;flex-direction:column;gap:2px}
+input[type=range]{width:100%;height:30px;accent-color:#c8371e}
+/* nav */
+nav.toc{position:relative;background:var(--ink);color:var(--bg);z-index:20}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+nav.toc .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav.toc a{flex:none;color:var(--bg);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:600;opacity:.8}
+nav.toc a:hover,nav.toc a.on{opacity:1;background:color-mix(in srgb,var(--bg) 16%,transparent)}
+/* chapters */
+section.ch{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end;margin-bottom:26px}
+.chnum{font-size:clamp(64px,10vw,112px);font-weight:800;line-height:.8;color:var(--acc)}
+.chhead .sub{color:var(--mute);margin-top:10px;font-size:16px}
+.key{background:var(--panel);border-left:5px solid var(--acc);padding:16px 20px;border-radius:0 12px 12px 0;margin:18px 0}
+.key b:first-child{display:block;margin-bottom:4px}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:14px 0;overflow-x:auto}
+.f .katex-display{margin:6px 0}
+.trap{background:var(--warn);border-radius:12px;padding:14px 18px;margin:16px 0}
+.trap b:first-child{color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.card h4{margin-top:0}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px;margin:12px 0;border-radius:10px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+.num td,.num th{text-align:right}.num td:first-child,.num th:first-child{text-align:left}
+.viz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:20px 0}
+.viz svg{width:100%;height:320px;display:block}
+.viz .out{font-size:15px;color:var(--mute);margin-top:6px}
+.viz .out b{color:var(--ink)}
+.viz input[type=range]{accent-color:var(--acc)}
+/* tasks */
+.hw{margin-top:40px}
+.hw>h3{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.hw>h3 small{font-size:15px;color:var(--mute);font-weight:500}
+details.t{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+details.t>summary{cursor:pointer;padding:14px 18px;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+details.t>summary::-webkit-details-marker{display:none}
+details.t>summary .n{font-weight:800;color:var(--acc);min-width:28px}
+details.t>summary .tg{font-size:13px;color:var(--mute);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+details.t[open]>summary .tg{background:var(--acc);color:#fff;border-color:var(--acc)}
+details.t .sol{padding:2px 18px 16px 58px;border-top:1px dashed var(--line)}
+details.t .sol::before{content:"Решение";display:block;font-weight:700;color:var(--ok);margin:12px 0 6px}
+@media(max-width:600px){details.t .sol{padding-left:18px}}
+.ans{display:inline-block;background:color-mix(in srgb,var(--ok) 14%,transparent);border-radius:8px;padding:2px 10px;font-weight:700}
+.note{font-size:15px;color:var(--mute);border-left:3px solid var(--acc2);padding-left:12px;margin:10px 0}
+.tf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.tf .v{font-weight:800}.tf .y{color:var(--ok)}.tf .x{color:var(--acc)}
+footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
+.gamebar{background:var(--ink);color:var(--bg);padding:26px 0}
+.gamebar .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.gamebar .btn{color:var(--bg)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.heroviz svg{height:260px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.viz svg{height:260px}}
+svg text{font-family:"Golos Text",system-ui,sans-serif}
+
+.top{background:var(--ink);color:var(--bg);padding:40px 0 30px}
+.top .wrap{max-width:980px}
+.top h1{font-size:clamp(30px,5vw,48px);margin:0 0 10px;line-height:1.05}
+.top p{margin:0 0 18px;opacity:.85;max-width:680px}
+.top .row{display:flex;flex-wrap:wrap;gap:10px}
+.top .row a,.top .row button{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:10px 16px;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);background:transparent;color:var(--bg);text-decoration:none;cursor:pointer;min-height:44px}
+.top .row .pri{background:var(--acc);border-color:var(--acc);color:#fff}
+nav.sems{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sems .in{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;max-width:980px;margin:0 auto}
+nav.sems a{flex:none;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px;min-width:62px}
+nav.sems a .cnt{font-size:12px;color:var(--mute)}
+nav.sems a.full .cnt{color:var(--ok);font-weight:700}
+main.sp{max-width:980px;margin:0 auto;padding:10px 20px 60px}
+.sem{padding-top:30px;scroll-margin-top:70px}
+.semhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+.semhead h2{margin:0;font-size:clamp(24px,3.4vw,32px)}
+.semhead p{margin:4px 0 0;color:var(--mute)}
+.semhead .book{color:var(--acc);font-weight:600;text-decoration:none;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;scroll-margin-top:80px}
+.card.isdone{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.card header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
+.card .no{font-weight:800;color:var(--acc);font-size:17px}
+.card .tg{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mute)}
+.card .done{margin-left:auto;font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.card .done input{width:18px;height:18px;accent-color:var(--ok)}
+.cond p{margin:0 0 8px}
+.cond ol.sub{list-style:none;padding-left:6px;margin:6px 0 8px}
+.cond ol.sub li{margin:4px 0;padding-left:26px;text-indent:-26px}
+.cond ol.sub li.nest{padding-left:48px;color:var(--mute)}
+.cond ol.sub li.bul{padding-left:18px;text-indent:-12px}
+.cond ol.sub li.bul::before{content:"• ";color:var(--acc)}
+.cond .lt{display:inline-block;width:22px;text-indent:0;color:var(--mute)}
+.tw{overflow-x:auto;margin:8px 0 10px}
+table.ct{border-collapse:collapse;font-size:14px;min-width:100%}
+table.ct th,table.ct td{border:1px solid var(--line);padding:6px 9px;text-align:center}
+table.ct th{background:var(--soft)}
+table.ct td:first-child,table.ct th:first-child{text-align:left}
+img.fig{display:block;max-width:100%;margin:8px 0;background:#fff;border-radius:8px;padding:6px}
+.solbox{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.solbox>summary{cursor:pointer;color:var(--acc);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.solbox>summary::-webkit-details-marker{display:none}
+.solbox>summary::before{content:"▸";transition:transform .15s}
+.solbox[open]>summary::before{transform:rotate(90deg)}
+.solbox .hide,.solbox[open] .show{display:none}.solbox[open] .hide{display:inline}
+.solbox .sol{padding:8px 0 0}
+html,body{overflow-x:clip}
+.card{min-width:0;overflow-wrap:break-word}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.card .katex{white-space:normal}
+footer.sf{max-width:980px;margin:0 auto;padding:0 20px 50px;color:var(--mute);font-size:14px}
+@media print{nav.sems,.top .row,.card .done{display:none}.solbox>summary{display:none}.solbox .sol{display:block}.card{break-inside:avoid}}
+
+.card h3.st{font-size:17px;margin:16px 0 6px;color:var(--ink)}
+.card .sol p{margin:0 0 8px}
+.mine{margin-top:14px;border-radius:12px;padding:12px 14px;background:var(--warn);border-left:4px solid var(--acc)}
+.mine.ok{background:color-mix(in srgb,var(--ok) 12%,var(--panel));border-left-color:var(--ok)}
+.sim{margin:12px 0 0;font-size:14px;color:var(--mute)}.sim a{color:var(--acc)}
+.chk{color:var(--mute);font-size:15px}
+td.lost{color:var(--acc);font-weight:700}
+table.tf1 td{text-align:left;vertical-align:top}table.tf1 td:first-child{font-weight:700}
+table.tf1 td.yes{color:var(--ok);font-weight:800}table.tf1 td.no{color:var(--acc);font-weight:800}
+table.tf1 tr.miss td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
+table.tf1 td:nth-child(2){min-width:220px}table.tf1 td:nth-child(4){min-width:240px}
+figure.fg{margin:12px 0;background:var(--soft);border-radius:12px;padding:10px}
+figure.fg figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+svg.ch{width:100%;max-width:560px;height:auto;display:block}
+svg.ch .ax{stroke:var(--ink);stroke-width:1.5}svg.ch .gd{stroke:var(--mute);stroke-dasharray:4 4;stroke-width:1}
+svg.ch .c1{stroke:var(--acc2);stroke-width:3}svg.ch .c2{stroke:var(--acc);stroke-width:3}svg.ch .c3{stroke:var(--mute);stroke-width:2;stroke-dasharray:7 5}svg.ch .c4{stroke:var(--ok);stroke-width:2.5}
+svg.ch .pt{fill:var(--ink)}svg.ch text{font-family:"Golos Text",system-ui,sans-serif;fill:var(--ink)}
+svg.ch .lb{font-size:13px;font-weight:600}svg.ch .tk{font-size:12px;fill:var(--mute)}svg.ch .tx{font-size:13px}
+svg.ch .c1t{fill:var(--acc2)}svg.ch .c2t{fill:var(--acc)}svg.ch .c3t{fill:var(--mute)}svg.ch .c4t{fill:var(--ok)}
+nav.sems a span.cnt{font-weight:600}
+.card{overflow:hidden}
+.f{max-width:100%;overflow-x:auto;overflow-y:hidden}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<h1>Экзамен по микроэкономике, вариант 1: разбор</h1>
+<p>Все 8 заданий: условие, правильное решение по шагам и что было не так в проверенной работе. Итог работы — <b>72 из 100</b>. Ещё 28 баллов ушли в четырёх заданиях: 1, 2, 5 и 8.</p>
+<div class="row"><a class="pri" href="#score">Баллы по заданиям</a><a href="textbook.html" target="_blank" rel="noopener">Учебник</a><a href="seminars.html" target="_blank" rel="noopener">Задачи семинаров</a></div>
+</div></header>
+<nav class="sems" aria-label="Задания"><div class="in">
+<a href="#e1"><b>1</b><span class="cnt">9/15</span></a><a href="#e2"><b>2</b><span class="cnt">6/8</span></a><a href="#e3" class="full"><b>3</b><span class="cnt">8/8</span></a><a href="#e4" class="full"><b>4</b><span class="cnt">8/8</span></a><a href="#e5"><b>5</b><span class="cnt">16/24</span></a><a href="#e6" class="full"><b>6</b><span class="cnt">8/8</span></a><a href="#e7" class="full"><b>7</b><span class="cnt">9/9</span></a><a href="#e8"><b>8</b><span class="cnt">8/20</span></a>
+</div></nav>
+<main class="sp">
+
+<section class="sem" id="score">
+<div class="semhead"><div><h2>Баллы по заданиям</h2><p>Где ушли баллы и что повторить</p></div></div>
+<div class="tw"><table class="ct">
+<tr><th>№</th><th>Тема</th><th>Баллы</th><th>Потеряно</th><th>Что повторить</th></tr>
+<tr><td><a href="#e1">1</a></td><td>Верно/неверно по всему курсу</td><td>9 / 15</td><td class="lost">−6</td><td>Невозвратные издержки, рыночный спрос, NPV</td></tr>
+<tr><td><a href="#e2">2</a></td><td>Граница производственных возможностей</td><td>6 / 8</td><td class="lost">−2</td><td>Как записать ГПВ как функцию нужной переменной</td></tr>
+<tr><td><a href="#e3">3</a></td><td>Оптимум потребителя, Кобб-Дуглас</td><td>8 / 8</td><td>—</td><td></td></tr>
+<tr><td><a href="#e4">4</a></td><td>Совершенная конкуренция, число фирм</td><td>8 / 8</td><td>—</td><td></td></tr>
+<tr><td><a href="#e5">5</a></td><td>Монополия и открытие торговли</td><td>16 / 24</td><td class="lost">−8</td><td>Ценополучатель: \(p=MC\), а не \(MR\) из спроса</td></tr>
+<tr><td><a href="#e6">6</a></td><td>Индекс Лернера</td><td>8 / 8</td><td>—</td><td>Смысл \(L&gt;0\)</td></tr>
+<tr><td><a href="#e7">7</a></td><td>Теория игр, равновесие Нэша</td><td>9 / 9</td><td>—</td><td></td></tr>
+<tr><td><a href="#e8">8</a></td><td>Рынок труда, подоходный налог</td><td>8 / 20</td><td class="lost">−12</td><td>Налог в % меняет кривую предложения</td></tr>
+<tr><th></th><th>Итого</th><th>72 / 100</th><th>−28</th><th></th></tr>
+</table></div>
+</section>
+
+<!-- 1 -->
+<section class="sem" id="e1">
+<div class="semhead"><div><h2>Задание 1</h2><p>10 утверждений × 1,5 = 15 баллов · в работе 9</p></div><a class="book" href="textbook.html#contents" target="_blank" rel="noopener">Темы всего курса →</a></div>
+<article class="card">
+<div class="cond"><p>Путем проставления «галочки» или «крестика» в соответствующем поле укажите, является ли верным каждое из приведенных ниже утверждений.</p></div>
+<div class="tw"><table class="ct tf1">
+<tr><th>№</th><th>Утверждение</th><th>Ответ</th><th>Почему</th></tr>
+<tr><td>1</td><td>Фармацевтическая компания уже потратила на разработку нового лекарственного препарата 100 млн руб.; продолжение его разработки потребует вложения еще 100 млн руб., при этом маркетологи говорят, что его выведение на рынок принесет компании не более 150 млн руб. В такой ситуации лучше прекратить разработку препарата.</td><td class="no">Нет</td><td>Потраченные 100 млн — невозвратные издержки, на решение они не влияют. Сравниваем будущее: ещё 100 млн против выручки до 150 млн. Продолжать выгодно (как с книгами в <a href="seminars.html#s09-19" target="_blank" rel="noopener">ДЗ 9–10, задача 3</a>).</td></tr>
+<tr class="miss"><td>2</td><td>Приток трудовых мигрантов в страну приведет к смещению границы производственных возможностей данной страны влево.</td><td class="no">Нет</td><td>Ресурсов (труда) становится больше, ГПВ сдвигается <b>вправо</b>, от начала координат.</td></tr>
+<tr class="miss"><td>3</td><td>Если спрос каждого из 100 потребителей на благо описывается уравнением \(p=10-2q\), то уравнение рыночного спроса будет иметь вид \(Q=50-5p\).</td><td class="no">Нет</td><td>Сначала выражаем \(q\): \(q=5-0{,}5p\). Складываем 100 одинаковых: \(Q=100(5-0{,}5p)=500-50p\). Ловушка: суммировать нужно <b>количества</b> при данной цене, а не уравнения в форме \(p(q)\).</td></tr>
+<tr class="miss"><td>4</td><td>Чем меньше покупателей присутствует на рынке, тем при прочих равных менее эластичен рыночный спрос.</td><td class="no">Нет</td><td>Если покупатели одинаковые, рыночный спрос \(Q=n\cdot q(p)\). Эластичность \(\frac{dQ}{dp}\cdot\frac pQ=\frac{n\,q'(p)\,p}{n\,q(p)}\) от \(n\) не зависит. Число покупателей сдвигает спрос, но эластичность при данной цене не меняет.</td></tr>
+<tr><td>5</td><td>Все товары Гиффена являются некачественными (инфериорными) благами, но обратное неверно.</td><td class="yes">Да</td><td>У благ Гиффена эффект дохода направлен против эффекта замещения и сильнее его, поэтому они обязательно инфериорны. Но у большинства инфериорных благ эффект дохода слабее, и спрос на них убывает.</td></tr>
+<tr><td>6</td><td>На рынке совершенной конкуренции кривая совокупной выручки фирмы является горизонтальной.</td><td class="no">Нет</td><td>\(TR=p\cdot q\) — луч из начала координат с наклоном \(p\). Горизонтальны кривые спроса на продукцию фирмы и \(MR=AR=p\).</td></tr>
+<tr><td>7</td><td>Осуществление монопольной фирмой ценовой дискриминации сокращает излишек производителя.</td><td class="no">Нет</td><td>Дискриминация позволяет забрать часть излишка потребителей, поэтому излишек производителя (прибыль) <b>растёт</b>. Иначе фирме незачем было бы её вводить.</td></tr>
+<tr><td>8</td><td>В долгосрочном периоде на рынке монополистической конкуренции экономическая прибыль каждой фирмы равна 0.</td><td class="yes">Да</td><td>Вход свободен: пока есть прибыль, приходят новые фирмы. В LR \(p=AC\), касание кривой спроса и AC.</td></tr>
+<tr><td>9</td><td>Доминирующая стратегия в микроэкономической теории игр – это стратегия фирмы, занимающей лидирующее (доминирующее) положение на рынке.</td><td class="no">Нет</td><td>Доминирующая стратегия — та, что лучше остальных <b>при любых</b> действиях соперника. С размером фирмы она не связана.</td></tr>
+<tr class="miss"><td>10</td><td>Если чистая приведенная стоимость проекта больше нуля, это означает, что данный проект вряд ли окупится с учетом действующей ставки процента.</td><td class="no">Нет</td><td>\(NPV&gt;0\): дисконтированные доходы больше вложений, проект <b>окупается</b> и выгоднее, чем держать деньги под процент. Не окупается он при \(NPV&lt;0\).</td></tr>
+</table></div>
+<div class="mine"><b>В работе:</b> засчитаны 6 утверждений из 10 (6 × 1,5 = 9). Нули стоят у утверждений 3, 4 и 10. Четвёртое незасчитанное — по-видимому, №2: там отмечены обе клетки, «Да» и «Нет», а такой ответ не засчитывают. Если в №3 у вас стоит «Нет», но балл не поставлен, стоит уточнить у преподавателя: правильный ответ здесь — «Нет».</div>
+</article>
+</section>
+
+<!-- 2 -->
+<section class="sem" id="e2">
+<div class="semhead"><div><h2>Задание 2</h2><p>4 + 4 = 8 баллов · в работе 6</p></div><a class="book" href="textbook.html#t1" target="_blank" rel="noopener">Глава 1: ГПВ →</a></div>
+<article class="card">
+<div class="cond"><p>Мебельная компания располагает оборудованием, с помощью которого она может производить товары двух видов: диваны и кресла. Известно, что в настоящий момент времени она производит 100 диванов и 200 кресел в месяц; также известно, что альтернативные издержки производства 1 дивана равны 4 креслам. Фирма ожидает, что в следующем месяце ей удастся продать только 80 диванов, так что планирует произвести именно такое количество диванов в следующем месяце. Задания: (1) какое максимальное количество кресел фирма сможет произвести в следующем месяце? (2) Выведите уравнение границы производственных возможностей фирмы как зависимость количества производимых диванов от количества производимых кресел.</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p><b>(1)</b> Альтернативные издержки постоянны, значит, ГПВ — прямая. Отказ от 20 диванов освобождает ресурсы на \(20\cdot4=80\) кресел: \(K=200+80=\) <span class="ans">280 кресел</span>.</p>
+<p><b>(2)</b> Точки пересечения с осями. Если делать только кресла: \(200+100\cdot4=600\). Если только диваны: \(100+200/4=150\). Наклон: 1 кресло стоит \(\frac14\) дивана. Значит:</p>
+<div class="f">\[D=150-\frac14K\qquad(0\le K\le600)\]</div>
+<p>Проверка: при \(K=200\) получаем \(D=100\), при \(K=280\) — \(D=80\).</p>
+<figure class="fg"><svg viewBox="0 0 560 300" role="img" class="ch"><line x1="46.0" y1="260.0" x2="546.0" y2="260.0" class="ax"/><line x1="46.0" y1="260.0" x2="46.0" y2="14.0" class="ax"/><text x="546.0" y="292" text-anchor="end" class="lb">кресла, K</text><text x="52.0" y="26.0" class="lb">диваны, D</text><line x1="46.0" y1="42.94117647058823" x2="507.53846153846155" y2="260.0" class="c1"/><line x1="199.84615384615387" y1="115.29411764705881" x2="199.84615384615387" y2="260.0" class="gd"/><line x1="46.0" y1="115.29411764705881" x2="199.84615384615387" y2="115.29411764705881" class="gd"/><circle cx="199.84615384615387" cy="115.29411764705881" r="5" class="pt"/><text x="207.84615384615387" y="107.29411764705881" class="tx">A (200; 100)</text><line x1="261.38461538461536" y1="144.23529411764707" x2="261.38461538461536" y2="260.0" class="gd"/><line x1="46.0" y1="144.23529411764707" x2="261.38461538461536" y2="144.23529411764707" class="gd"/><circle cx="261.38461538461536" cy="144.23529411764707" r="5" class="pt"/><text x="269.38461538461536" y="136.23529411764707" class="tx">B (280; 80)</text><text x="40.0" y="46.94117647058823" text-anchor="end" class="tk">150</text><text x="199.84615384615387" y="276.0" text-anchor="middle" class="tk">200</text><text x="261.38461538461536" y="276.0" text-anchor="middle" class="tk">280</text><text x="507.53846153846155" y="276.0" text-anchor="middle" class="tk">600</text><text x="338.3076923076923" y="158.7058823529412" class="tx c1t">D = 150 − K/4</text></svg><figcaption>ГПВ мебельной фирмы: из точки A (сейчас) фирма переходит в точку B (следующий месяц)</figcaption></figure>
+</div>
+<div class="mine"><b>В работе:</b> пункт (1) решён верно (280). В пункте (2) записано \(600-4K\). Это кресла как функция диванов (\(K=600-4D\)), к тому же буквы перепутаны. В задании просили <b>диваны как функцию кресел</b>: \(D=150-0{,}25K\). Отсюда −2 балла. Совет: перед тем как записать ответ, проверьте его на известной точке (200 кресел → 100 диванов).</div>
+<p class="sim">Похожие задачи: <a href="seminars.html#s01-16" target="_blank" rel="noopener">ДЗ 1, задача 16</a>, <a href="seminars.html#s01-17" target="_blank" rel="noopener">ДЗ 1, задача 17</a></p>
+</article>
+</section>
+
+<!-- 3 -->
+<section class="sem" id="e3">
+<div class="semhead"><div><h2>Задание 3</h2><p>8 баллов · в работе 8</p></div><a class="book" href="textbook.html#t3" target="_blank" rel="noopener">Глава 3: оптимум потребителя →</a></div>
+<article class="card">
+<div class="cond"><p>Некий потребитель каждый месяц тратит 20 000 руб. на походы в кафе (\(c\) от ‘cafe’) и театры (\(t\) от ‘theater’). Его средний чек в кафе составляет 1 000 руб., а один билет в театр стоит 2 000 руб. Функция полезности потребителя от посещения кафе и театров имеет вид \(U=10c^{2{,}1}t^{0{,}9}\). Рассчитайте, на сколько единиц сократится количество его походов в театр, если билеты подорожают на 50%. <i>Обратите внимание, что использовать короткий путь решения через сумму показателей степеней в функции полезности Кобба-Дугласа нельзя (но никто не запрещает использовать его для проверки правильности своего решения)!</i></p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p>Условие оптимума \(\frac{MU_c}{MU_t}=\frac{p_c}{p_t}\). Предельные полезности:</p>
+<div class="f">\[MU_c=21c^{1{,}1}t^{0{,}9},\qquad MU_t=9c^{2{,}1}t^{-0{,}1}\qquad\Rightarrow\qquad MRS=\frac{21t}{9c}=\frac{7t}{3c}\]</div>
+<p><b>До подорожания</b> (\(p_t=2000\)): \(\frac{7t}{3c}=\frac{1000}{2000}\Rightarrow c=\frac{14}{3}t\). Подставляем в бюджет: \(1000\cdot\frac{14}{3}t+2000t=20000\Rightarrow\frac{20000}{3}t=20000\Rightarrow t=3,\ c=14\).</p>
+<p><b>После</b> (\(p_t=3000\)): \(\frac{7t}{3c}=\frac{1000}{3000}\Rightarrow c=7t\). Бюджет: \(7000t+3000t=20000\Rightarrow t=2,\ c=14\).</p>
+<p>Походы в театр сокращаются на <span class="ans">1</span> (с 3 до 2).</p>
+<p class="chk">Проверка коротким путём: доля расходов на театр \(\frac{0{,}9}{2{,}1+0{,}9}=0{,}3\), то есть 6000 руб. При цене 2000 это 3 похода, при цене 3000 — 2 похода. Расходы на кафе (70%) не меняются, поэтому \(c=14\) в обоих случаях.</p>
+</div>
+<div class="mine ok"><b>В работе:</b> решено полностью верно, 8 из 8.</div>
+<p class="sim">Похожие задачи: <a href="seminars.html#s05-10" target="_blank" rel="noopener">ДЗ 5, задача 8*</a>, <a href="seminars.html#s07-7" target="_blank" rel="noopener">ДЗ 7, задача 2*</a></p>
+</article>
+</section>
+
+<!-- 4 -->
+<section class="sem" id="e4">
+<div class="semhead"><div><h2>Задание 4</h2><p>8 баллов · в работе 8</p></div><a class="book" href="textbook.html#t7" target="_blank" rel="noopener">Глава 7: совершенная конкуренция →</a></div>
+<article class="card">
+<div class="cond"><p>Рынок такси в некотором городе является совершенно конкурентным. Известно, что количество клиентов такси в этом городе равно 100, при этом спрос каждого из них на услуги такси описывается уравнением \(q=1-0{,}1p\). Функция издержек каждого из таксистов имеет вид \(TC=2q^2+3q+2\). На рынке установилась цена услуг такси, равная 7. Сколько таксистов будет работать на рынке в краткосрочном периоде?</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p><b>Рыночный спрос:</b> \(Q=100(1-0{,}1p)=100-10p\). При \(p=7\) получаем \(Q=30\).</p>
+<p><b>Один таксист:</b> \(p=MC\): \(4q+3=7\Rightarrow q=1\). Проверяем, что ему выгодно работать: \(AVC=2q+3=5&lt;7\), значит, работает.</p>
+<p><b>Число таксистов:</b> \(n=\frac{Q}{q}=\frac{30}{1}=\) <span class="ans">30</span>.</p>
+</div>
+<div class="mine ok"><b>В работе:</b> верно, 8 из 8. В черновике была попытка через \(MR\) из спроса, но её зачеркнули: у конкурентной фирмы \(MR=p\). Проверку \(p\ge\min AVC\) стоит писать всегда: она подтверждает, что фирма не закроется.</div>
+<p class="sim">Похожая задача: <a href="seminars.html#s11-12" target="_blank" rel="noopener">ДЗ 11, задача 12 (мороженое у эскимосов)</a></p>
+</article>
+</section>
+
+<!-- 5 -->
+<section class="sem" id="e5">
+<div class="semhead"><div><h2>Задание 5</h2><p>(4+4)+(4+4)+(4+4) = 24 балла · в работе 16</p></div><a class="book" href="textbook.html#t8" target="_blank" rel="noopener">Глава 8: монополия →</a></div>
+<article class="card">
+<div class="cond"><p>В некоторой стране существует единственная фирма, производящая цемент, и изначально данная страна не участвует в мировой торговле цементом. Спрос на цемент в стране описывается уравнением \(Q=33-p\), а совокупные издержки единственного производителя цемента в стране – уравнением \(TC=q^2+q+20\). Задания:</p>
+<ol class="sub"><li><b class="lt">a)</b> Какой объем цемента изначально производит монополист и какую прибыль он при этом получает?</li>
+<li><b class="lt">b)</b> В какой-то момент страна начинает участвовать в мировой торговле цементом, причем цена цемента, установившаяся на мировом рынке, равна 23 – теперь описанный выше монополист становится ценополучателем на совершенно конкурентном рынке, а страна превращается либо в экспортера, либо в импортера цемента. Что при этом произойдет с объемами производства и потребления цемента внутри страны?</li>
+<li><b class="lt">c)</b> Будет ли страна экспортировать или импортировать цемент и в каком объеме она будет делать это?</li></ol></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p><b>(a) Монополия.</b> \(p=33-q\), \(TR=33q-q^2\), \(MR=33-2q\), \(MC=2q+1\). \(MR=MC\): \(33-2q=2q+1\Rightarrow q=\) <span class="ans">8</span>, \(p=25\).</p>
+<p>\(\Pi=25\cdot8-(64+8+20)=200-92=\) <span class="ans">108</span>.</p>
+<p><b>(b) Открытие торговли.</b> Фирма — ценополучатель, условие \(p=MC\) (у ценополучателя \(MR=p=23\)):</p>
+<div class="f">\[2q+1=23\Rightarrow q_s=11\qquad Q_d=33-23=10\]</div>
+<p>Производство растёт с 8 до <span class="ans">11</span>, потребление растёт с 8 до <span class="ans">10</span>. Цена для покупателей падает с 25 до 23. Проверка: \(AVC=q+1=12&lt;23\), фирма работает. Её прибыль: \(23\cdot11-(121+11+20)=101\).</p>
+<p><b>(c)</b> Производство больше потребления, поэтому страна становится <span class="ans">экспортёром</span>. Объём экспорта \(11-10=\) <span class="ans">1</span>.</p>
+<figure class="fg"><svg viewBox="0 0 560 320" role="img" class="ch"><line x1="46.0" y1="280.0" x2="546.0" y2="280.0" class="ax"/><line x1="46.0" y1="280.0" x2="46.0" y2="14.0" class="ax"/><text x="546.0" y="312" text-anchor="end" class="lb">Q</text><text x="52.0" y="26.0" class="lb">p</text><line x1="46.0" y1="36.166666666666686" x2="546.0" y2="183.94444444444446" class="c1"/><text x="536.0" y="201.94444444444446" text-anchor="end" class="tx c1t">спрос</text><line x1="46.0" y1="36.166666666666686" x2="458.5" y2="280.0" class="c3"/><text x="371.0" y="257.8333333333333" class="tx c3t">MR</text><line x1="46.0" y1="272.6111111111111" x2="458.5" y2="28.77777777777777" class="c2"/><text x="461.00000000000006" y="42.77777777777777" class="tx c2t">MC</text><line x1="46.0" y1="110.05555555555557" x2="546.0" y2="110.05555555555557" class="c4"/><text x="546.0" y="104.05555555555557" text-anchor="end" class="tx c4t">мировая цена 23</text><line x1="246.0" y1="95.27777777777777" x2="246.0" y2="280.0" class="gd"/><circle cx="246.0" cy="95.27777777777777" r="4.5" class="pt"/><line x1="296.0" y1="110.05555555555557" x2="296.0" y2="280.0" class="gd"/><circle cx="296.0" cy="110.05555555555557" r="4.5" class="pt"/><line x1="321.0" y1="110.05555555555557" x2="321.0" y2="280.0" class="gd"/><circle cx="321.0" cy="110.05555555555557" r="4.5" class="pt"/><line x1="46.0" y1="95.27777777777777" x2="246.0" y2="95.27777777777777" class="gd"/><text x="40.0" y="99.27777777777777" text-anchor="end" class="tk">25</text><text x="40.0" y="122.05555555555557" text-anchor="end" class="tk">23</text><text x="246.0" y="296.0" text-anchor="middle" class="tk">8</text><text x="296.0" y="296.0" text-anchor="middle" class="tk">10</text><text x="321.0" y="296.0" text-anchor="middle" class="tk">11</text><line x1="296.0" y1="124.83333333333331" x2="321.0" y2="124.83333333333331" class="c2" style="stroke-width:2"/><text x="328.50000000000006" y="128.83333333333331" class="tx">экспорт 1</text></svg><figcaption>Монополист выпускал 8 по цене 25. При мировой цене 23 он работает по своей MC: выпуск 11, спрос внутри страны 10, экспорт 1.</figcaption></figure>
+<div class="trap"><b>Почему экспорт, хотя мировая цена (23) ниже прежней цены (25)?</b> Правило «внутренняя цена ниже мировой → экспорт» работает для <i>конкурентной</i> цены автаркии. Монополист искусственно занижал выпуск и завышал цену. Конкурентная цена внутри страны получилась бы из \(MC=\) спросу: \(2q+1=33-q\Rightarrow q\approx10{,}67,\ p\approx22{,}3&lt;23\). Она ниже мировой, поэтому экспорт. Это ровно сюжет <a href="seminars.html#s12-7" target="_blank" rel="noopener">ДЗ 12, задачи 7 про футбольные мячи</a>.</div>
+</div>
+<div class="mine"><b>В работе:</b> (a) верно, 8 из 8. В (b) и (c) приравнено \(33-2q=23\), то есть взята <i>предельная выручка монополиста</i>. Но после открытия торговли фирма — ценополучатель, и выпуск определяется условием \(p=MC\). Отсюда \(q=5\) вместо 11 и «импорт 5» вместо «экспорт 1». Потребление (10) найдено верно. Проверяющий так и подписал рядом: «MR…».</div>
+</article>
+</section>
+
+<!-- 6 -->
+<section class="sem" id="e6">
+<div class="semhead"><div><h2>Задание 6</h2><p>8 баллов · в работе 8</p></div><a class="book" href="textbook.html#t9" target="_blank" rel="noopener">Глава 9: монополистическая конкуренция →</a></div>
+<article class="card">
+<div class="cond"><p>Некоторая фирма работает на рынке монополистической конкуренции, при этом спрос на ее продукцию описывается уравнением \(q=16-2p\), а ее совокупные издержки описываются уравнением \(TC=q^2+2q+60\). Найдите величину рыночной власти фирмы (рассчитанной как индекс Лернера). <i>Ответ запишите в виде обыкновенной дроби.</i></p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p>Обратный спрос \(p=8-0{,}5q\), \(MR=8-q\), \(MC=2q+2\). \(MR=MC\): \(8-q=2q+2\Rightarrow q=2\), \(p=7\), \(MC=6\).</p>
+<div class="f">\[L=\frac{p-MC}{p}=\frac{7-6}{7}=\frac17\]</div>
+<p>Ответ: <span class="ans">1/7</span>.</p>
+</div>
+<div class="mine ok"><b>В работе:</b> ответ верный, 8 из 8. Но приписка «1/7 &lt; 1 → нет рыночной власти» неверна по смыслу. Индекс Лернера всегда от 0 до 1. \(L=0\) — нет власти (совершенная конкуренция), а любое \(L&gt;0\) значит, что власть есть. Здесь она небольшая: цена на 1/7 выше MC. Баллы за это не сняли, но на устном ответе так говорить не стоит.</div>
+<p class="sim">Похожая задача: <a href="seminars.html#s12-3" target="_blank" rel="noopener">ДЗ 12, задача 3</a></p>
+</article>
+</section>
+
+<!-- 7 -->
+<section class="sem" id="e7">
+<div class="semhead"><div><h2>Задание 7</h2><p>3+3+3 = 9 баллов · в работе 9</p></div><a class="book" href="textbook.html#t10" target="_blank" rel="noopener">Глава 10: олигополия и теория игр →</a></div>
+<article class="card">
+<div class="cond"><p>Оман и Кувейт продают сырую нефть. После длительных переговоров стороны соглашаются поддерживать производство нефти на низком уровне, чтобы сохранить высокие цены на нефть. После того как они согласовали объемы производства, каждая страна должна решить, будет ли она следовать соглашению или будет пытаться увеличить объем выпуска. В таблице представлены доходы участников соглашения в зависимости от избираемых ими стратегий:</p>
+<div class="tw"><table class="ct"><tr><th>Оман \ Кувейт</th><th>Низкий уровень производства</th><th>Высокий уровень производства</th></tr>
+<tr><td>Низкий уровень производства</td><td>Оман: 50; Кувейт: 50</td><td>Оман: 30; Кувейт: 60</td></tr>
+<tr><td>Высокий уровень производства</td><td>Оман: 60; Кувейт: 30</td><td>Оман: 40; Кувейт: 40</td></tr></table></div>
+<p>(a) Есть ли доминирующая стратегия у Омана? Если есть, то в чем она заключается? (b) Есть ли доминирующая стратегия у Кувейта? Если есть, то в чем она заключается? (c) Каково равновесие по Нэшу?</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p><b>(a) Оман.</b> Если Кувейт выбирает «низкий», Оману выгоднее «высокий» (60 &gt; 50). Если Кувейт выбирает «высокий», Оману тоже выгоднее «высокий» (40 &gt; 30). Доминирующая стратегия — <span class="ans">высокий уровень</span>.</p>
+<p><b>(b) Кувейт.</b> Ситуация симметрична: 60 &gt; 50 и 40 &gt; 30. Доминирующая стратегия — <span class="ans">высокий уровень</span>.</p>
+<p><b>(c)</b> Равновесие Нэша: <span class="ans">(высокий; высокий), по 40</span>. Это дилемма заключённого: обоим было бы лучше соблюдать соглашение (по 50), но каждому выгодно его нарушить, поэтому картель неустойчив.</p>
+</div>
+<div class="mine ok"><b>В работе:</b> верно, 9 из 9. Для полноты в (a) и (b) лучше прямо сравнивать числа (60 &gt; 50, 40 &gt; 30), а не писать «получит выгоду вне зависимости от решений оппонента» без расчёта.</div>
+<p class="sim">Похожие задачи: <a href="seminars.html#s14-4" target="_blank" rel="noopener">ДЗ 14, задача 4</a>, <a href="seminars.html#s14-5" target="_blank" rel="noopener">ДЗ 14, задача 5</a></p>
+</article>
+</section>
+
+<!-- 8 -->
+<section class="sem" id="e8">
+<div class="semhead"><div><h2>Задание 8</h2><p>8+(4+4)+4 = 20 баллов · в работе 8</p></div><a class="book" href="textbook.html#t11" target="_blank" rel="noopener">Глава 11: рынки факторов →</a></div>
+<article class="card">
+<div class="cond"><p>Функция спроса на труд имеет вид \(L^d=100-4w\), где \(w\) – ставка заработной платы; предложение труда описывается функцией \(L^s=20+4w\). Правительство установило подоходный налог в размере 40% от ставки заработной платы. Каким будет равновесное количество занятых после введения налога? Как и насколько оно изменится по сравнению с ситуацией до введения налога? Чему будет равна сумма налоговых сборов?</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p><b>До налога:</b> \(100-4w=20+4w\Rightarrow w=10,\ L=60\).</p>
+<p><b>После налога.</b> Фирма платит ставку \(w\), а работнику на руки остаётся \(0{,}6w\). Решение о предложении труда работник принимает по тому, что получает на руки, поэтому кривая предложения меняется:</p>
+<div class="f">\[L^s=20+4\cdot0{,}6w=20+2{,}4w\]</div>
+<p>Равновесие: \(100-4w=20+2{,}4w\Rightarrow6{,}4w=80\Rightarrow w=12{,}5\). Занятость \(L=100-4\cdot12{,}5=\) <span class="ans">50</span>. Работник получает на руки \(0{,}6\cdot12{,}5=7{,}5\).</p>
+<p><b>Изменение:</b> занятость <span class="ans">сокращается на 10</span> (с 60 до 50).</p>
+<p><b>Налоговые сборы:</b> \(T=0{,}4\cdot w\cdot L=0{,}4\cdot12{,}5\cdot50=\) <span class="ans">250</span>.</p>
+<div class="trap"><b>Проверка через «клин».</b> Налог вбивает клин между ставкой, которую платит фирма (12,5), и ставкой, которую получает работник (7,5). Клин равен 5 на каждого занятого, \(5\cdot50=250\). При этом фирма платит больше, чем до налога (12,5 &gt; 10), а работник получает меньше (7,5 &lt; 10): бремя налога делится между ними.</div>
+</div>
+<div class="mine"><b>В работе:</b> равновесие до налога найдено верно (\(w=10,\ L=60\)). Дальше налог посчитан как фиксированная сумма \(0{,}4\cdot10=4\) по старой ставке, и эта сумма просто вычтена из ставки. Так получились 44 занятых, −16 и 176 вместо 50, −10 и 250. Ошибка в том, что подоходный налог в процентах <b>меняет наклон</b> кривой предложения (\(L^s=20+2{,}4w\)), а не вычитается один раз по старой ставке. Проверяющий отметил: «она разная при разной з/п».</div>
+<p class="sim">Похожая задача: <a href="seminars.html#s16-8" target="_blank" rel="noopener">ДЗ 16, задача 2</a> (там налог 20%, \(L^s=10+1{,}6w\))</p>
+</article>
+</section>
+</main>
+<footer class="sf">Разбор составлен по проверенной работе (вариант 1, 8 заданий, 100 баллов). Решения сверены с курсом: где ответ преподавателя совпадает с нашим, это отмечено зелёным; где баллы сняты, объяснено, в чём ошибка.</footer>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+</body>
+</html>
