@@ -1,4 +1,5 @@
 import re,html
+SEM='https://claude.ai/artifact/Bcq7T8Dx5WLATaV4PEABAH'
 import os
 D=os.path.dirname(os.path.abspath(__file__))
 P=os.path.join(D,'parts')+'/'
@@ -64,7 +65,7 @@ for c in chapters:
 lrows=''.join(f'<tr><td>{LECT[c["ch"]]}</td><td><a href="#t{c["ch"]}">Глава {c["ch"]}. {html.escape(c["title"])}</a></td><td>{len(c["secs"])}</td></tr>' for c in chapters if c['ch']<=10)
 toc=f'''<section class="ch" id="contents"><div class="wrap"><div class="col" style="max-width:none">
 <div class="chhead"><div class="chnum">≡</div><div><h2>Содержание</h2><div class="sub">11 глав · 10 лекций · ДЗ к семинарам №1–14 и №16 · {total} разобранных заданий</div></div></div>
-<p>Нажмите на название главы, раздела или номер задания, чтобы перейти к нему. Задание откроется вместе с решением. «В» перед номером — теоретический вопрос из ДЗ, звёздочка — задача повышенной сложности.</p>
+<p>Полные условия всех заданий ДЗ вместе с решениями собраны на отдельной странице: <a href="{SEM}" target="_blank" rel="noopener">Семинары: условия и решения</a>. Здесь нажмите на название главы, раздела или номер задания, чтобы перейти к нему. Задание откроется вместе с решением. «В» перед номером — теоретический вопрос из ДЗ, звёздочка — задача повышенной сложности.</p>
 <div class="tocgrid">{''.join(chap_html(c) for c in chapters)}
 <article class="tocch"><a class="tochead" href="#cheat"><span class="chnum">Σ</span><span><b>Шпаргалка формул</b><small>Всё главное на одной странице</small></span></a></article></div>
 <details class="cover"><summary><b>Проверка охвата курса: лекции и семинары</b> <span>все 10 лекций и все присланные ДЗ</span></summary>
@@ -94,7 +95,7 @@ css='''.tocgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(1
 '''
 head=head.replace('</style>',css+'</style>',1)
 head=head.replace('<a href="#t1">1. Наука</a>','<a href="#contents">Содержание</a><a href="#t1">1. Наука</a>',1)
-head=head.replace('<a class="btn fill" href="#t1">Начать с главы 1</a>','<a class="btn fill" href="#t1">Начать с главы 1</a>\n<a class="btn" href="#contents">Содержание</a>',1)
+head=head.replace('<a class="btn fill" href="#t1">Начать с главы 1</a>','<a class="btn fill" href="#t1">Начать с главы 1</a>\n<a class="btn" href="#contents">Содержание</a>\n<a class="btn" href="'+SEM+'" target="_blank" rel="noopener">Все задачи семинаров</a>',1)
 tail=open(P+'99_tail.html').read()
 js='''<script>
 function openHash(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const el=document.getElementById(h);if(!el)return;const d=el.tagName==='DETAILS'?el:el.closest('details');if(d)d.open=true;}

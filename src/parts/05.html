@@ -14,7 +14,7 @@
 
 <h3>Совокупный, средний и предельный продукт</h3>
 <div class="f">\[TP_L=f(K_0,L),\qquad AP_L=\frac{q}{L}\ (\text{производительность труда}),\qquad MP_L=\frac{\partial q}{\partial L}\]</div>
-<ul><li><b>Закон убывающей предельной отдачи</b>: при фиксированном капитале каждый новый работник рано или поздно добавляет всё меньше.</li><li>TP растёт, пока \(MP>0\), и максимален при \(MP=0\).</li><li>Пока \(MP>AP\), средний продукт растёт. Когда \(MP<AP\), он падает. \(MP\) пересекает \(AP\) в его максимуме.</li></ul>
+<ul><li><b>Закон убывающей предельной отдачи</b>: при фиксированном капитале каждый новый работник рано или поздно добавляет всё меньше.</li><li>TP растёт, пока \(MP>0\), и максимален при \(MP=0\).</li><li>Пока \(MP>AP\), средний продукт растёт. Когда \(MP&lt;AP\), он падает. \(MP\) пересекает \(AP\) в его максимуме.</li></ul>
 <div class="f">\[\left(\frac{q}{L}\right)'=\frac{q'L-q}{L^2}=\frac{1}{L}\left(MP_L-AP_L\right)=0\ \Rightarrow\ MP_L=AP_L\ \text{в максимуме }AP_L\]</div>
 <p>Это доказательство из ДЗ 8, задача 15.</p>
 <div class="viz"><b>TP, AP и MP для \(q=10L^2-\tfrac{L^3}{3}\)</b>
@@ -27,7 +27,7 @@
 <table class="stack"><thead><tr><th>Если</th><th>Эффект масштаба</th><th>Изокванты 100, 200, 300…</th></tr></thead><tbody>
 <tr><td>\(f(\lambda K,\lambda L)>\lambda f\)</td><td>Возрастающий (положительный)</td><td>Сближаются</td></tr>
 <tr><td>\(f(\lambda K,\lambda L)=\lambda f\)</td><td>Постоянный</td><td>Равноудалены</td></tr>
-<tr><td>\(f(\lambda K,\lambda L)<\lambda f\)</td><td>Убывающий (отрицательный)</td><td>Расходятся</td></tr></tbody></table>
+<tr><td>\(f(\lambda K,\lambda L)&lt;\lambda f\)</td><td>Убывающий (отрицательный)</td><td>Расходятся</td></tr></tbody></table>
 <p><b>Кобб-Дуглас</b> \(q=AK^\alpha L^\beta\): эффект масштаба определяется суммой \(\alpha+\beta\) (больше 1, равна 1, меньше 1). Показатели — эластичности выпуска по факторам и доли доходов факторов в выручке.</p>
 <div class="f">\[e_{q,K}=\frac{\partial q}{\partial K}\cdot\frac{K}{q}=\alpha AK^{\alpha-1}L^{1-\alpha}\cdot\frac{K}{AK^\alpha L^{1-\alpha}}=\alpha,\qquad e_{q,L}=1-\alpha\]</div>
 
@@ -55,6 +55,6 @@
 <details class="t"><summary><span class="n">12</span><span>(Q=30; p=3) и (Q=12; p=4), спрос линеен. Максимальная выручка?</span><span class="tg">задача</span></summary><div class="sol"><p>\(p=a-bQ\): \(b=\frac{1}{18}\), \(a=3+\frac{30}{18}=\frac{14}{3}\). Максимум при \(p=a/2=\frac73\), \(Q=42\): \(TR=\) <span class="ans">98</span></p></div></details>
 <details class="t"><summary><span class="n">13</span><span>Маршрутка: \(p=45-0{,}025Q\) при p = 20; 22,5; 25</span><span class="tg">задача</span></summary><div class="sol"><table class="num"><thead><tr><th>p</th><th>Q</th><th>TR</th><th>e</th><th>Что делать</th></tr></thead><tbody><tr><td>20</td><td>1000</td><td>20 000</td><td>−0,8</td><td>Повысить цену</td></tr><tr><td>22,5</td><td>900</td><td>20 250</td><td>−1</td><td>Оставить</td></tr><tr><td>25</td><td>800</td><td>20 000</td><td>−1,25</td><td>Снизить цену</td></tr></tbody></table><p>\(e=-\frac{p}{45-p}\).</p></div></details>
 <details class="t"><summary><span class="n">14</span><span>Банк: \(q=10\sqrt L\). График, AP, MP; почему MP &lt; AP</span><span class="tg">графики</span></summary><div class="sol"><p>Вогнутая кривая из нуля. \(AP=\frac{10}{\sqrt L}\) — наклон луча из начала координат, он убывает. \(MP=\frac{5}{\sqrt L}=\frac{AP}{2}\). MP всегда меньше AP, потому что MP убывает с самого начала: каждый новый час добавляет меньше среднего и тянет среднее вниз.</p></div></details>
-<details class="t"><summary><span class="n">15</span><span>Доказать: AP максимален, когда AP = MP</span><span class="tg">доказательство</span></summary><div class="sol"><p>См. формулу выше: \(AP'_L=\frac{1}{L}(MP_L-AP_L)=0\). Слева от максимума \(MP>AP\) и AP растёт, справа \(MP<AP\) и AP падает.</p></div></details>
+<details class="t"><summary><span class="n">15</span><span>Доказать: AP максимален, когда AP = MP</span><span class="tg">доказательство</span></summary><div class="sol"><p>См. формулу выше: \(AP'_L=\frac{1}{L}(MP_L-AP_L)=0\). Слева от максимума \(MP>AP\) и AP растёт, справа \(MP&lt;AP\) и AP падает.</p></div></details>
 </div>
 </div></div></section>
