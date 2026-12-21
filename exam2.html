@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+    <html lang="ru">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Микроэкономика: экзамен, два варианта — разбор</title>
+    <meta name="claude:search" content="Разбор двух вариантов экзамена по микроэкономике: верно/неверно, ГПВ, оптимум потребителя Кобба-Дугласа, потоварный налог и эластичность спроса, прибыль фирмы с убывающими MC, рыночное предложение фирм двух типов, монополистическая конкуренция с N фирмами, подоходный налог на рынке труда. Условия, решения по шагам, графики, ловушки и краткие ответы.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    <style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#161412,#ece8e2);
+--mute:light-dark(#5d5750,#a9a199);--line:light-dark(#cfcac2,#3a3531);--acc:light-dark(#c8371e,#ef5f44);
+--acc2:light-dark(#1d5c8f,#6fb0e8);--soft:light-dark(#f4f1ec,#2a2622);--ok:light-dark(#1f7a4d,#5cc690);--warn:light-dark(#fbeae5,#3a211b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+a{color:var(--acc)}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(34px,6vw,54px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:23px;font-weight:700;margin:42px 0 12px}
+h4{font-size:18px;margin:26px 0 8px}
+p{margin:0 0 14px}
+ul,ol{padding-left:22px;margin:0 0 14px}li{margin:4px 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.col{max-width:800px;margin:0 auto}
+/* hero */
+.hero{background:var(--acc);color:#fff;padding:34px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.hero p.lead{font-size:19px;max-width:520px;opacity:.95;margin-top:16px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor;font-size:16px;cursor:pointer;background:none;color:inherit;font-family:inherit}
+.btn.fill{background:#fff;color:#c8371e;border-color:#fff}
+.btn:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.heroviz{background:#fff;color:#161412;border-radius:18px;padding:16px 16px 12px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45)}
+.heroviz svg{width:100%;height:300px;display:block}
+.heroviz .cap{font-size:14px;color:#5d5750;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 16px;margin-top:8px}
+.ctrls label{font-size:14px;display:flex;flex-direction:column;gap:2px}
+input[type=range]{width:100%;height:30px;accent-color:#c8371e}
+/* nav */
+nav.toc{position:relative;background:var(--ink);color:var(--bg);z-index:20}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+nav.toc .scroll{display:flex;gap:4px;padding:8px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav.toc a{flex:none;color:var(--bg);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:600;opacity:.8}
+nav.toc a:hover,nav.toc a.on{opacity:1;background:color-mix(in srgb,var(--bg) 16%,transparent)}
+/* chapters */
+section.ch{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.chhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end;margin-bottom:26px}
+.chnum{font-size:clamp(64px,10vw,112px);font-weight:800;line-height:.8;color:var(--acc)}
+.chhead .sub{color:var(--mute);margin-top:10px;font-size:16px}
+.key{background:var(--panel);border-left:5px solid var(--acc);padding:16px 20px;border-radius:0 12px 12px 0;margin:18px 0}
+.key b:first-child{display:block;margin-bottom:4px}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:14px 0;overflow-x:auto}
+.f .katex-display{margin:6px 0}
+.trap{background:var(--warn);border-radius:12px;padding:14px 18px;margin:16px 0}
+.trap b:first-child{color:var(--acc)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.card h4{margin-top:0}
+table{border-collapse:collapse;width:100%;background:var(--panel);font-size:15px;margin:12px 0;border-radius:10px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+.num td,.num th{text-align:right}.num td:first-child,.num th:first-child{text-align:left}
+.viz{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:20px 0}
+.viz svg{width:100%;height:320px;display:block}
+.viz .out{font-size:15px;color:var(--mute);margin-top:6px}
+.viz .out b{color:var(--ink)}
+.viz input[type=range]{accent-color:var(--acc)}
+/* tasks */
+.hw{margin-top:40px}
+.hw>h3{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.hw>h3 small{font-size:15px;color:var(--mute);font-weight:500}
+details.t{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+details.t>summary{cursor:pointer;padding:14px 18px;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+details.t>summary::-webkit-details-marker{display:none}
+details.t>summary .n{font-weight:800;color:var(--acc);min-width:28px}
+details.t>summary .tg{font-size:13px;color:var(--mute);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+details.t[open]>summary .tg{background:var(--acc);color:#fff;border-color:var(--acc)}
+details.t .sol{padding:2px 18px 16px 58px;border-top:1px dashed var(--line)}
+details.t .sol::before{content:"Решение";display:block;font-weight:700;color:var(--ok);margin:12px 0 6px}
+@media(max-width:600px){details.t .sol{padding-left:18px}}
+.ans{display:inline-block;background:color-mix(in srgb,var(--ok) 14%,transparent);border-radius:8px;padding:2px 10px;font-weight:700}
+.note{font-size:15px;color:var(--mute);border-left:3px solid var(--acc2);padding-left:12px;margin:10px 0}
+.tf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px}
+.tf .v{font-weight:800}.tf .y{color:var(--ok)}.tf .x{color:var(--acc)}
+footer{padding:40px 0 60px;color:var(--mute);font-size:15px}
+.gamebar{background:var(--ink);color:var(--bg);padding:26px 0}
+.gamebar .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.gamebar .btn{color:var(--bg)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.heroviz svg{height:260px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.viz svg{height:260px}}
+svg text{font-family:"Golos Text",system-ui,sans-serif}
+
+.top{background:var(--ink);color:var(--bg);padding:40px 0 30px}
+.top .wrap{max-width:980px}
+.top h1{font-size:clamp(30px,5vw,48px);margin:0 0 10px;line-height:1.05}
+.top p{margin:0 0 18px;opacity:.85;max-width:680px}
+.top .row{display:flex;flex-wrap:wrap;gap:10px}
+.top .row a,.top .row button{font:inherit;font-weight:600;font-size:15px;border-radius:10px;padding:10px 16px;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);background:transparent;color:var(--bg);text-decoration:none;cursor:pointer;min-height:44px}
+.top .row .pri{background:var(--acc);border-color:var(--acc);color:#fff}
+nav.sems{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.sems .in{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;max-width:980px;margin:0 auto}
+nav.sems a{flex:none;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px;min-width:62px}
+nav.sems a .cnt{font-size:12px;color:var(--mute)}
+nav.sems a.full .cnt{color:var(--ok);font-weight:700}
+main.sp{max-width:980px;margin:0 auto;padding:10px 20px 60px}
+.sem{padding-top:30px;scroll-margin-top:70px}
+.semhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:16px}
+.semhead h2{margin:0;font-size:clamp(24px,3.4vw,32px)}
+.semhead p{margin:4px 0 0;color:var(--mute)}
+.semhead .book{color:var(--acc);font-weight:600;text-decoration:none;font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;scroll-margin-top:80px}
+.card.isdone{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.card header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
+.card .no{font-weight:800;color:var(--acc);font-size:17px}
+.card .tg{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mute)}
+.card .done{margin-left:auto;font-size:14px;color:var(--mute);display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.card .done input{width:18px;height:18px;accent-color:var(--ok)}
+.cond p{margin:0 0 8px}
+.cond ol.sub{list-style:none;padding-left:6px;margin:6px 0 8px}
+.cond ol.sub li{margin:4px 0;padding-left:26px;text-indent:-26px}
+.cond ol.sub li.nest{padding-left:48px;color:var(--mute)}
+.cond ol.sub li.bul{padding-left:18px;text-indent:-12px}
+.cond ol.sub li.bul::before{content:"• ";color:var(--acc)}
+.cond .lt{display:inline-block;width:22px;text-indent:0;color:var(--mute)}
+.tw{overflow-x:auto;margin:8px 0 10px}
+table.ct{border-collapse:collapse;font-size:14px;min-width:100%}
+table.ct th,table.ct td{border:1px solid var(--line);padding:6px 9px;text-align:center}
+table.ct th{background:var(--soft)}
+table.ct td:first-child,table.ct th:first-child{text-align:left}
+img.fig{display:block;max-width:100%;margin:8px 0;background:#fff;border-radius:8px;padding:6px}
+.solbox{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.solbox>summary{cursor:pointer;color:var(--acc);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.solbox>summary::-webkit-details-marker{display:none}
+.solbox>summary::before{content:"▸";transition:transform .15s}
+.solbox[open]>summary::before{transform:rotate(90deg)}
+.solbox .hide,.solbox[open] .show{display:none}.solbox[open] .hide{display:inline}
+.solbox .sol{padding:8px 0 0}
+html,body{overflow-x:clip}
+.card{min-width:0;overflow-wrap:break-word}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.card .katex{white-space:normal}
+footer.sf{max-width:980px;margin:0 auto;padding:0 20px 50px;color:var(--mute);font-size:14px}
+@media print{nav.sems,.top .row,.card .done{display:none}.solbox>summary{display:none}.solbox .sol{display:block}.card{break-inside:avoid}}
+
+.card h3.st{font-size:17px;margin:16px 0 6px;color:var(--ink)}
+.card .sol p{margin:0 0 8px}
+.mine{margin-top:14px;border-radius:12px;padding:12px 14px;background:var(--warn);border-left:4px solid var(--acc)}
+.mine.ok{background:color-mix(in srgb,var(--ok) 12%,var(--panel));border-left-color:var(--ok)}
+.sim{margin:12px 0 0;font-size:14px;color:var(--mute)}.sim a{color:var(--acc)}
+.chk{color:var(--mute);font-size:15px}
+td.lost{color:var(--acc);font-weight:700}
+table.tf1 td{text-align:left;vertical-align:top}table.tf1 td:first-child{font-weight:700}
+table.tf1 td.yes{color:var(--ok);font-weight:800}table.tf1 td.no{color:var(--acc);font-weight:800}
+table.tf1 tr.miss td:first-child{box-shadow:inset 4px 0 0 var(--acc)}
+table.tf1 td:nth-child(2){min-width:220px}table.tf1 td:nth-child(4){min-width:240px}
+figure.fg{margin:12px 0;background:var(--soft);border-radius:12px;padding:10px}
+figure.fg figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+svg.ch{width:100%;max-width:560px;height:auto;display:block}
+svg.ch .ax{stroke:var(--ink);stroke-width:1.5}svg.ch .gd{stroke:var(--mute);stroke-dasharray:4 4;stroke-width:1}
+svg.ch .c1{stroke:var(--acc2);stroke-width:3}svg.ch .c2{stroke:var(--acc);stroke-width:3}svg.ch .c3{stroke:var(--mute);stroke-width:2;stroke-dasharray:7 5}svg.ch .c4{stroke:var(--ok);stroke-width:2.5}
+svg.ch .pt{fill:var(--ink)}svg.ch text{font-family:"Golos Text",system-ui,sans-serif;fill:var(--ink)}
+svg.ch .lb{font-size:13px;font-weight:600}svg.ch .tk{font-size:12px;fill:var(--mute)}svg.ch .tx{font-size:13px}
+svg.ch .c1t{fill:var(--acc2)}svg.ch .c2t{fill:var(--acc)}svg.ch .c3t{fill:var(--mute)}svg.ch .c4t{fill:var(--ok)}
+nav.sems a span.cnt{font-weight:600}
+.card{overflow:hidden}
+.f{max-width:100%;overflow-x:auto;overflow-y:hidden}
+</style>
+    <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+    </head>
+    <body>
+    <header class="top"><div class="wrap">
+<h1>Экзамен по микроэкономике: два варианта, разбор</h1>
+<p>Все задания обоих вариантов: условие, решение по шагам, ответы и ловушки. Сначала идёт таблица кратких ответов для самопроверки. Совет: прорешайте вариант сами и только потом открывайте решения.</p>
+<div class="row"><a class="pri" href="#ans">Краткие ответы</a><a href="#v1">Вариант 1</a><a href="#v2">Вариант 2</a><a href="exam1.html" target="_blank" rel="noopener">Ещё один вариант</a><a href="textbook.html" target="_blank" rel="noopener">Учебник</a><a href="seminars.html" target="_blank" rel="noopener">Задачи семинаров</a></div>
+</div></header>
+<nav class="sems" aria-label="Задания"><div class="in">
+<a href="#v1-1"><b>1</b><span class="cnt">В1</span></a><a href="#v1-2"><b>2</b><span class="cnt">В1</span></a><a href="#v1-3"><b>3</b><span class="cnt">В1</span></a><a href="#v1-4"><b>4</b><span class="cnt">В1</span></a><a href="#v1-5"><b>5</b><span class="cnt">В1</span></a><a href="#v1-6"><b>6</b><span class="cnt">В1</span></a><a href="#v1-8"><b>8</b><span class="cnt">В1</span></a>
+<a href="#v2-1" class="full"><b>1</b><span class="cnt">В2</span></a><a href="#v2-2" class="full"><b>2</b><span class="cnt">В2</span></a><a href="#v2-3" class="full"><b>3</b><span class="cnt">В2</span></a><a href="#v2-4" class="full"><b>4</b><span class="cnt">В2</span></a><a href="#v2-5" class="full"><b>5</b><span class="cnt">В2</span></a><a href="#v2-6" class="full"><b>6</b><span class="cnt">В2</span></a><a href="#v2-7" class="full"><b>7</b><span class="cnt">В2</span></a><a href="#v2-8" class="full"><b>8</b><span class="cnt">В2</span></a>
+</div></nav>
+<main class="sp">
+
+<section class="sem" id="ans">
+<div class="semhead"><div><h2>Краткие ответы</h2><p>Для самопроверки. Варианты устроены одинаково, отличаются числа и порядок заданий.</p></div></div>
+<div class="tw"><table class="ct">
+<tr><th>Тема</th><th>Вариант 1</th><th>Вариант 2</th></tr>
+<tr><td>Верно/неверно</td><td><a href="#v1-1">№1</a>: Нет, Нет, Да, Да, Нет, Да, Да, Нет, Нет, Да</td><td><a href="#v2-1">№1</a>: Да, Да, Нет, Да, Нет, Да, Да, Нет, Да, Нет</td></tr>
+<tr><td>ГПВ</td><td><a href="#v1-2">№2</a>: \(O=30-0{,}5C\)</td><td><a href="#v2-7">№7</a>: \(A=45-0{,}25M\)</td></tr>
+<tr><td>Оптимум потребителя</td><td><a href="#v1-3">№3</a>: 10 кг апельсинов, 15 кг бананов</td><td><a href="#v2-2">№2</a>: 15 кг огурцов, 10 кг помидоров</td></tr>
+<tr><td>Потоварный налог</td><td><a href="#v1-4">№4</a>: \(p_0=7\); 9 / 6,5 / 30; \(T=75\); \(Q^d=75-5p\); \(e=-0{,}875\) и \(-1{,}5\)</td><td><a href="#v2-3">№3</a>: \(p_0=7\); 8 / 6,5 / 3; \(T=4{,}5\); \(Q^d=11-p\); \(e=-1{,}75\) и \(\approx-2{,}67\)</td></tr>
+<tr><td>Прибыль фирмы с падающими MC</td><td><a href="#v1-5">№5</a>: \(q=25\), \(\Pi=167{,}5\)</td><td><a href="#v2-6">№6</a>: формально \(q=250\), \(\Pi=3085\) (в условии, похоже, опечатка)</td></tr>
+<tr><td>Два типа фирм</td><td><a href="#v1-6">№6</a>: \(Q^s=600p-1700\) при \(p\ge3\); \(p=4\), \(Q=700\); \(q_A=2{,}5\), \(q_B=2\)</td><td><a href="#v2-4">№4</a>: \(Q^s=1125p-3250\) при \(p\ge3\); \(p=3\), \(Q=125\); \(q_A=1{,}25\), \(q_B=0\)</td></tr>
+<tr><td>Монополистическая конкуренция</td><td>—</td><td><a href="#v2-5">№5</a>: \(q=\frac{10}{N}\), \(p=\frac{30}{N}\), \(\Pi=\frac{200}{N^2}-8\), \(N=5\)</td></tr>
+<tr><td>Подоходный налог на труд</td><td><a href="#v1-8">№8</a>: \(L=17{,}875\), занятость падает на 1,125</td><td><a href="#v2-8">№8</a>: \(L=41\), занятость падает на 3</td></tr>
+</table></div>
+</section>
+
+<!-- ============ ВАРИАНТ 1 ============ -->
+<section class="sem" id="v1">
+<div class="semhead"><div><h2>Вариант 1</h2><p>Задания 1–6 и 8. Задания 7 в варианте нет, так в самом файле.</p></div></div>
+</section>
+
+<section class="sem" id="v1-1">
+<div class="semhead"><div><h2>Вариант 1 · Задание 1</h2><p>10 × 1,5 = 15 баллов</p></div><a class="book" href="textbook.html#contents" target="_blank" rel="noopener">Темы всего курса →</a></div>
+<article class="card">
+<div class="cond"><p>Путем проставления «галочки» или «крестика» в соответствующем поле укажите, является ли верным каждое из приведенных ниже утверждений.</p></div>
+<div class="tw"><table class="ct tf1">
+<tr><th>№</th><th>Утверждение</th><th>Ответ</th><th>Почему</th></tr>
+<tr><td>1</td><td>Некоторые экономические блага имеются в неограниченном количестве</td><td class="no">Нет</td><td>Экономические блага по определению ограничены. В неограниченном количестве есть только <b>свободные</b> блага, например воздух.</td></tr>
+<tr><td>2</td><td>Альтернативные издержки хранения денег в наличной форме снижаются при росте процентной ставки по вкладам</td><td class="no">Нет</td><td>Держа наличные, человек упускает проценты по вкладу. Чем выше ставка, тем больше упущенный доход, то есть издержки <b>растут</b>.</td></tr>
+<tr><td>3</td><td>Кривая производственных возможностей отражает альтернативные издержки производства двух благ</td><td class="yes">Да</td><td>Наклон КПВ показывает, от скольких единиц одного блага нужно отказаться ради ещё одной единицы другого.</td></tr>
+<tr><td>4</td><td>Кривые безразличия индивида не могут пересекаться</td><td class="yes">Да</td><td>Иначе точка пересечения давала бы два разных уровня полезности. Это противоречит транзитивности и аксиоме «больше — лучше».</td></tr>
+<tr><td>5</td><td>Тангенс угла наклона касательной к кривой безразличия показывает, каким количеством одного блага можно заменить одну единицу другого блага, чтобы полезность выросла на 1 единицу</td><td class="no">Нет</td><td>Это \(MRS\): замена, при которой полезность <b>не меняется</b>. Вдоль кривой безразличия полезность постоянна.</td></tr>
+<tr><td>6</td><td>Если цена блага, чье количество откладывается по вертикальной оси, вырастет на 10%, то бюджетная линия станет более пологой</td><td class="yes">Да</td><td>Модуль наклона равен \(p_x/p_y\). Когда растёт \(p_y\), он уменьшается: точка на оси \(y\) опускается, и линия становится положе.</td></tr>
+<tr><td>7</td><td>В точке оптимума потребителя отношение предельных полезностей благ равно отношению их цен</td><td class="yes">Да</td><td>Это условие внутреннего оптимума: \(\frac{MU_x}{MU_y}=\frac{p_x}{p_y}\).</td></tr>
+<tr><td>8</td><td>Чтобы увидеть эффект замещения на графике, необходимо переместиться вдоль новой кривой безразличия</td><td class="no">Нет</td><td>Эффект замещения (по Хиксу) — это движение вдоль <b>исходной</b> кривой безразличия к точке, где её касается линия с новым наклоном. Переход на новую кривую — уже эффект дохода. В варианте 2 то же утверждение со словом «исходной» верно.</td></tr>
+<tr><td>9</td><td>Ситуация, при которой фирма изменяет в одной и той же пропорции количества всех факторов производства, описывается законом убывающей предельной отдачи</td><td class="no">Нет</td><td>Когда все факторы меняются в одной пропорции, речь об <b>отдаче от масштаба</b>. Закон убывающей предельной отдачи касается роста <b>одного</b> фактора при неизменных остальных.</td></tr>
+<tr><td>10</td><td>Совершенно конкурентная фирма уйдет с рынка в долгосрочном периоде, если цена опустится ниже минимума средних издержек</td><td class="yes">Да</td><td>В долгосрочном периоде все издержки переменные. При \(p&lt;\min LAC\) прибыль отрицательна при любом выпуске, и фирма уходит.</td></tr>
+</table></div>
+<p class="sim">Похожие задания: <a href="seminars.html#s01-12" target="_blank" rel="noopener">ДЗ 1, задача 12</a>, <a href="seminars.html#s08-1" target="_blank" rel="noopener">ДЗ 8, задача 1</a></p>
+</article>
+</section>
+
+<section class="sem" id="v1-2">
+<div class="semhead"><div><h2>Вариант 1 · Задание 2</h2><p>8 баллов</p></div><a class="book" href="textbook.html#t1" target="_blank" rel="noopener">Глава 1: ГПВ →</a></div>
+<article class="card">
+<div class="cond"><p>Некоторая страна в текущий момент времени производит 15 т огурцов (O) и 30 т свеклы (C). Альтернативная стоимость 1 т огурцов неизменна и составляет 2 т свеклы. Выведите алгебраически уравнение границы производственных возможностей (ГПВ) данной страны как зависимость <b>объема производства огурцов от объема производства свеклы</b>.</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p>Альтернативная стоимость постоянна, значит, ГПВ — прямая. 1 т огурцов стоит 2 т свеклы, поэтому 1 т свеклы стоит \(\frac12\) т огурцов. Наклон \(O\) по \(C\) равен \(-\frac12\).</p>
+<p>Если всё направить на огурцы, к имеющимся 15 т добавится \(30/2=15\) т: всего 30 т. Это точка на оси \(O\).</p>
+<div class="f">\[O=30-0{,}5C\qquad(0\le C\le60)\]</div>
+<p>Проверка: при \(C=30\) получаем \(O=15\). Это текущая точка.</p>
+</div>
+<div class="trap"><b>Ловушка:</b> в задании просят \(O\) как функцию \(C\). Ответ \(C=60-2O\) описывает ту же прямую, но не то, что спрашивают. Сначала выразите нужную переменную, потом проверьте ответ на текущей точке.</div>
+<p class="sim">Похожие задачи: <a href="seminars.html#s01-16" target="_blank" rel="noopener">ДЗ 1, задача 16</a>, <a href="seminars.html#s01-17" target="_blank" rel="noopener">ДЗ 1, задача 17</a></p>
+</article>
+</section>
+
+<section class="sem" id="v1-3">
+<div class="semhead"><div><h2>Вариант 1 · Задание 3</h2><p>4 + 4 = 8 баллов</p></div><a class="book" href="textbook.html#t3" target="_blank" rel="noopener">Глава 3: оптимум потребителя →</a></div>
+<article class="card">
+<div class="cond"><p>Потребитель потребляет апельсины (\(x_o\) от ‘oranges’) и бананы (\(x_b\) от ‘bananas’), при этом его функция полезности имеет вид \(U=2x_o^{0{,}5}x_b^{1{,}5}\); суммарно на апельсины и бананы он ежемесячно тратит 200 тугриков. Апельсины стоят 5 тугриков за кг, а бананы – 10 тугриков за кг. Определите, сколько апельсинов и сколько бананов в месяц потребляет потребитель. <i>Использовать «shortcut» через показатели степеней в решении нельзя, только для самопроверки.</i></p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p>Предельные полезности:</p>
+<div class="f">\[MU_o=x_o^{-0{,}5}x_b^{1{,}5},\qquad MU_b=3x_o^{0{,}5}x_b^{0{,}5}\qquad\Rightarrow\qquad MRS=\frac{MU_o}{MU_b}=\frac{x_b}{3x_o}\]</div>
+<p>Условие оптимума: \(\frac{x_b}{3x_o}=\frac{p_o}{p_b}=\frac{5}{10}\Rightarrow x_b=1{,}5x_o\).</p>
+<p>Подставляем в бюджет \(5x_o+10x_b=200\): \(5x_o+15x_o=200\Rightarrow x_o=10\), \(x_b=15\).</p>
+<p>Ответ: <span class="ans">10 кг апельсинов</span> и <span class="ans">15 кг бананов</span>.</p>
+<p class="chk">Самопроверка через показатели степеней: на апельсины уходит \(\frac{0{,}5}{0{,}5+1{,}5}=\frac14\) бюджета, то есть 50 тугриков, или 10 кг. На бананы — 150 тугриков, или 15 кг. Коэффициент 2 перед функцией на ответ не влияет.</p>
+</div>
+<p class="sim">Похожие задачи: <a href="seminars.html#s05-10" target="_blank" rel="noopener">ДЗ 5, задача 8*</a>, <a href="seminars.html#s07-7" target="_blank" rel="noopener">ДЗ 7, задача 2*</a></p>
+</article>
+</section>
+
+<section class="sem" id="v1-4">
+<div class="semhead"><div><h2>Вариант 1 · Задание 4</h2><p>2 + 3·3 + 3 + 3 + 2·2 = 21 балл</p></div><a class="book" href="textbook.html#t2" target="_blank" rel="noopener">Глава 2: спрос и предложение →</a></div>
+<article class="card">
+<div class="cond"><p>Функция рыночного спроса является линейной. Функция рыночного предложения имеет вид: \(Q^s=-100+20p\). До введения потоварного налога на продавцов равновесный объем продаж составлял 40 единиц. Введение потоварного налога на продавцов увеличило цену потребителя на 2 руб., а равновесный объем продаж упал на 25%. Определите:</p>
+<p>a) значение равновесной цены в точке первоначального равновесия;<br>b) значения цены потребителя, цены производителя и объема продаж после введения налога;<br>c) сумму налоговых поступлений в бюджет;<br>d) уравнение функции спроса;<br>e) ценовую эластичность спроса при первоначальном и новом значениях цены потребителя.</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p><b>a)</b> Равновесие лежит на кривой предложения: \(40=-100+20p\Rightarrow\) <span class="ans">\(p_0=7\)</span>.</p>
+<p><b>b)</b> Объём падает на 25%: \(Q_1=0{,}75\cdot40=\) <span class="ans">30</span>. Цена потребителя: \(p_d=7+2=\) <span class="ans">9</span>. Продавец получает цену, при которой он по своей кривой предложения готов продать 30: \(30=-100+20p_s\Rightarrow\) <span class="ans">\(p_s=6{,}5\)</span>. Ставка налога \(t=9-6{,}5=2{,}5\).</p>
+<p><b>c)</b> \(T=t\cdot Q_1=2{,}5\cdot30=\) <span class="ans">75</span>.</p>
+<p><b>d)</b> Спрос не изменился, и обе точки \((Q;p)\) — \((40;7)\) и \((30;9)\) — лежат на нём. Наклон \(\frac{\Delta Q}{\Delta p}=\frac{-10}{2}=-5\), значит, \(Q=a-5p\). Из \(40=a-35\) получаем \(a=75\):</p>
+<div class="f">\[Q^d=75-5p\]</div>
+<p><b>e)</b> \(e=\frac{dQ}{dp}\cdot\frac pQ\):</p>
+<div class="f">\[e_0=-5\cdot\frac{7}{40}=-0{,}875\ \text{(неэластичный)},\qquad e_1=-5\cdot\frac{9}{30}=-1{,}5\ \text{(эластичный)}\]</div>
+<figure class="fg"><svg viewBox="0 0 560 320" role="img" class="ch"><line x1="46.0" y1="280.0" x2="546.0" y2="280.0" class="ax"/><line x1="46.0" y1="280.0" x2="46.0" y2="14.0" class="ax"/><text x="546.0" y="312" text-anchor="end" class="lb">Q</text><text x="52.0" y="26.0" class="lb">p</text><rect x="46.0" y="130.375" width="182.9268292682927" height="41.5625" fill="var(--ok)" opacity=".15"/><line x1="46.0" y1="30.625" x2="503.3170731707317" y2="280.0" class="c1"/><text x="424.0487804878049" y="220.15" class="tx c1t">D: Q = 75 − 5p</text><line x1="46.0" y1="196.875" x2="533.8048780487804" y2="130.375" class="c2"/><text x="533.8048780487804" y="146.375" text-anchor="end" class="tx c2t">S</text><line x1="46.0" y1="155.3125" x2="533.8048780487804" y2="88.8125" class="c3"/><text x="533.8048780487804" y="82.8125" text-anchor="end" class="tx c3t">S + t</text><line x1="289.9024390243902" y1="163.625" x2="289.9024390243902" y2="280.0" class="gd"/><line x1="46.0" y1="163.625" x2="289.9024390243902" y2="163.625" class="gd"/><circle cx="289.9024390243902" cy="163.625" r="4.5" class="pt"/><line x1="228.9268292682927" y1="130.375" x2="228.9268292682927" y2="280.0" class="gd"/><line x1="46.0" y1="130.375" x2="228.9268292682927" y2="130.375" class="gd"/><circle cx="228.9268292682927" cy="130.375" r="4.5" class="pt"/><line x1="228.9268292682927" y1="171.9375" x2="228.9268292682927" y2="280.0" class="gd"/><line x1="46.0" y1="171.9375" x2="228.9268292682927" y2="171.9375" class="gd"/><circle cx="228.9268292682927" cy="171.9375" r="4.5" class="pt"/><text x="40.0" y="134.375" text-anchor="end" class="tk">9</text><text x="40.0" y="167.625" text-anchor="end" class="tk">7</text><text x="40.0" y="184.9375" text-anchor="end" class="tk">6,5</text><text x="228.9268292682927" y="296.0" text-anchor="middle" class="tk">30</text><text x="289.9024390243902" y="296.0" text-anchor="middle" class="tk">40</text></svg><figcaption>Налог поднимает кривую предложения на \(t=2{,}5\). Потребитель платит на 2 больше, продавец получает на 0,5 меньше, зелёный прямоугольник — налоговые сборы 75.</figcaption></figure>
+</div>
+<div class="trap"><b>Ловушка:</b> цена производителя — это <b>не</b> \(7-2\). Её находят по кривой предложения при новом объёме. Налог распределяется между сторонами неравно: потребитель несёт 2 из 2,5.</div>
+<p class="sim">Почти та же задача: <a href="seminars.html#s03-6" target="_blank" rel="noopener">ДЗ 3, задача 6</a></p>
+</article>
+</section>
+
+<section class="sem" id="v1-5">
+<div class="semhead"><div><h2>Вариант 1 · Задание 5</h2><p>4 + 4 = 8 баллов</p></div><a class="book" href="textbook.html#t8" target="_blank" rel="noopener">Глава 8: монополия →</a></div>
+<article class="card">
+<div class="cond"><p>Постоянные издержки фирмы составляют 20 ед.; предельные издержки задаются уравнением \(MC=5-0{,}2q\). Спрос на продукцию фирмы описывается уравнением \(p=20-0{,}4q\). Определите объем выпуска, при котором прибыль фирмы максимальна, а также размер этой прибыли.</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p>Спрос убывает, значит, у фирмы есть рыночная власть, и \(MR\) не равна цене: \(TR=20q-0{,}4q^2\Rightarrow MR=20-0{,}8q\).</p>
+<p><b>Условие первого порядка</b> \(MR=MC\): \(20-0{,}8q=5-0{,}2q\Rightarrow 0{,}6q=15\Rightarrow\) <span class="ans">\(q=25\)</span>.</p>
+<p><b>Условие второго порядка.</b> MC здесь убывают, поэтому проверка обязательна: \(MR\) должна пересекать \(MC\) <b>сверху</b>. Наклон \(MR\) равен \(-0{,}8\), наклон \(MC\) равен \(-0{,}2\). Так как \(-0{,}8&lt;-0{,}2\), это максимум.</p>
+<p><b>Издержки.</b> Восстанавливаем \(TC\) интегрированием \(MC\) и прибавляем FC: \(TC=20+5q-0{,}1q^2\).</p>
+<p>При \(q=25\): \(p=20-10=10\), \(TR=250\), \(TC=20+125-62{,}5=82{,}5\).</p>
+<div class="f">\[\Pi=250-82{,}5=167{,}5\]</div>
+<p>Ответ: <span class="ans">\(q=25\), \(\Pi=167{,}5\)</span> (цена 10).</p>
+</div>
+<div class="trap"><b>Ловушка:</b> \(TC\) — это не \(MC\cdot q\). Переменные издержки равны площади под \(MC\): \(VC=\int_0^q MC\,dq\). Постоянные издержки 20 вычитаются, хотя на выбор \(q\) не влияют.</div>
+<p class="sim">Похожие задачи: <a href="seminars.html#s12-3" target="_blank" rel="noopener">ДЗ 12, задача 3</a>, <a href="seminars.html#s12-9" target="_blank" rel="noopener">ДЗ 12, задача 9</a></p>
+</article>
+</section>
+
+<section class="sem" id="v1-6">
+<div class="semhead"><div><h2>Вариант 1 · Задание 6</h2><p>Баллы в условии не указаны</p></div><a class="book" href="textbook.html#t7" target="_blank" rel="noopener">Глава 7: совершенная конкуренция →</a></div>
+<article class="card">
+<div class="cond"><p>На некотором рынке совершенной конкуренции действуют фирмы двух типов: 200 фирм типа A, каждая из которых несет общие затраты \(TC_A=0{,}2q^2+3q+400\), и 100 фирм типа B, каждая из которых несет общие затраты в размере \(TC_B=0{,}5q^2+2q+300\).</p>
+<p>a) Выведите уравнение рыночного предложения.<br>b) Найдите равновесные цену и рыночный объем производства при условии, что рыночный спрос задан функцией \(Q^d=1100-100p\).<br>c) Сколько при этом будет производить каждая из фирм типа A и каждая из фирм типа B?</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p>Есть постоянные издержки, значит, это краткосрочный период. Предложение фирмы — участок \(p=MC\) выше минимума \(AVC\).</p>
+<p><b>Тип A:</b> \(MC_A=0{,}4q+3\), \(AVC_A=0{,}2q+3\), \(\min AVC_A=3\). Отсюда \(q_A=2{,}5p-7{,}5\) при \(p\ge3\). У 200 фирм: \(500p-1500\).</p>
+<p><b>Тип B:</b> \(MC_B=q+2\), \(\min AVC_B=2\). Отсюда \(q_B=p-2\) при \(p\ge2\). У 100 фирм: \(100p-200\).</p>
+<p><b>a)</b> Рыночное предложение складываем по горизонтали, по участкам:</p>
+<div class="f">\[Q^s=\begin{cases}0, &amp; p&lt;2\\100p-200, &amp; 2\le p&lt;3\\600p-1700, &amp; p\ge3\end{cases}\]</div>
+<p><b>b)</b> Пробуем верхний участок: \(1100-100p=600p-1700\Rightarrow p=4\). Это больше 3, значит, участок выбран верно. \(Q=1100-400=\) <span class="ans">700</span>, <span class="ans">\(p=4\)</span>.</p>
+<p><b>c)</b> \(q_A=2{,}5\cdot4-7{,}5=\) <span class="ans">2,5</span>, \(q_B=4-2=\) <span class="ans">2</span>. Проверка: \(200\cdot2{,}5+100\cdot2=700\).</p>
+<p class="chk">Фирмы работают с убытком: у фирмы A \(\Pi=10-408{,}75=-398{,}75\). Но это меньше, чем потеря FC = 400 при закрытии, поэтому в краткосрочном периоде производить выгодно.</p>
+</div>
+<div class="trap"><b>Ловушка:</b> предложение — ломаная. Нельзя просто сложить \(500p-1500\) и \(100p-200\) при всех ценах: при \(2\le p&lt;3\) фирмы A ещё не работают. После расчёта проверьте, что цена попала на тот участок, по которому считали.</div>
+<p class="sim">Та же задача с другими числами: <a href="seminars.html#s11-9" target="_blank" rel="noopener">ДЗ 11, задача 9</a></p>
+</article>
+</section>
+
+<section class="sem" id="v1-8">
+<div class="semhead"><div><h2>Вариант 1 · Задание 8</h2><p>5 + 1 = 6 баллов</p></div><a class="book" href="textbook.html#t11" target="_blank" rel="noopener">Глава 11: рынки факторов →</a></div>
+<article class="card">
+<div class="cond"><p>Функция спроса на труд имеет вид \(L^d=31-4w\), где \(L^d\) – величина спроса на труд, а \(w\) – ставка заработной платы. Предложение труда задано функцией \(L^s=10+3w\), где \(L^s\) – величина предложения труда. Правительство установило подоходный налог в размере 20% от ставки заработной платы, получаемой работником. Каким будет равновесное количество занятых после введения данного налога? Как и на сколько оно изменится по сравнению с количеством занятых до введения налога?</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p><b>До налога:</b> \(31-4w=10+3w\Rightarrow w=3\), \(L_0=19\).</p>
+<p><b>После налога.</b> Фирма платит \(w\), а работник получает на руки \(0{,}8w\). Работник решает, сколько работать, глядя на чистую ставку. Поэтому предложение в терминах \(w\), которую платит фирма, меняется:</p>
+<div class="f">\[L^s=10+3\cdot0{,}8w=10+2{,}4w\]</div>
+<p>Равновесие: \(31-4w=10+2{,}4w\Rightarrow 6{,}4w=21\Rightarrow w=\frac{105}{32}\approx3{,}28\). На руки работник получает \(0{,}8w=2{,}625\).</p>
+<div class="f">\[L_1=31-4\cdot\frac{105}{32}=17{,}875\]</div>
+<p>Ответ: занятость <span class="ans">17,875</span>, она <b>сократится</b> на <span class="ans">1,125</span> (с 19).</p>
+<p class="chk">Проверка по исходной кривой: \(10+3\cdot2{,}625=17{,}875\). Числа некруглые, но так задано условием.</p>
+</div>
+<div class="trap"><b>Ловушка:</b> налог в процентах — не сдвиг на константу. Кривая предложения <b>поворачивается</b>: коэффициент при \(w\) умножается на \(1-0{,}2\). Если вычесть налог из \(w\) как фиксированную сумму, ответ получится неверным.</div>
+<p class="sim">Та же задача с другими числами: <a href="seminars.html#s16-8" target="_blank" rel="noopener">ДЗ 16, задача 2</a></p>
+</article>
+</section>
+
+<!-- ============ ВАРИАНТ 2 ============ -->
+<section class="sem" id="v2">
+<div class="semhead"><div><h2>Вариант 2</h2><p>Задания 1–8</p></div></div>
+</section>
+
+<section class="sem" id="v2-1">
+<div class="semhead"><div><h2>Вариант 2 · Задание 1</h2><p>10 × 1,5 = 15 баллов</p></div><a class="book" href="textbook.html#contents" target="_blank" rel="noopener">Темы всего курса →</a></div>
+<article class="card">
+<div class="cond"><p>Путем проставления «галочки» или «крестика» в соответствующем поле укажите, является ли верным каждое из приведенных ниже утверждений.</p></div>
+<div class="tw"><table class="ct tf1">
+<tr><th>№</th><th>Утверждение</th><th>Ответ</th><th>Почему</th></tr>
+<tr><td>1</td><td>Все экономические ресурсы являются экономическими благами, но не все экономические блага являются экономическими ресурсами</td><td class="yes">Да</td><td>Ресурсы (труд, капитал, земля) ограничены и ценны, значит, это экономические блага. А, например, готовый хлеб в магазине — благо, но не ресурс.</td></tr>
+<tr><td>2</td><td>Точки, расположенные над кривой производственных возможностей, могут оказаться достижимыми вследствие увеличения количества доступных ресурсов</td><td class="yes">Да</td><td>Больше ресурсов — КПВ сдвигается вправо и вверх, и прежде недостижимые точки становятся доступными. То же даёт технический прогресс.</td></tr>
+<tr><td>3</td><td>Все некачественные блага являются благами Гиффена</td><td class="no">Нет</td><td>Наоборот: любое благо Гиффена некачественное, но не всякое некачественное благо — Гиффена. Для этого эффект дохода должен перевесить эффект замещения.</td></tr>
+<tr><td>4</td><td>Тангенс угла наклона бюджетной линии равен альтернативным издержкам потребления одного из благ вместо другого блага</td><td class="yes">Да</td><td>\(p_x/p_y\) — столько единиц \(y\) нужно отдать за ещё одну единицу \(x\). Это и есть альтернативные издержки на рынке.</td></tr>
+<tr><td>5</td><td>Рост дохода потребителя приведет к повороту бюджетной линии по часовой стрелке</td><td class="no">Нет</td><td>При росте дохода и тех же ценах линия сдвигается <b>параллельно</b> вправо. Поворачивается она при изменении цены одного из благ.</td></tr>
+<tr><td>6</td><td>Предельная норма замещения в точке оптимума потребителя равна отношению цен двух благ</td><td class="yes">Да</td><td>В точке касания \(MRS=\frac{p_x}{p_y}\) (для внутреннего оптимума).</td></tr>
+<tr><td>7</td><td>Чтобы увидеть эффект замещения на графике, необходимо переместиться вдоль исходной кривой безразличия</td><td class="yes">Да</td><td>Это эффект замещения по Хиксу: полезность прежняя, меняется только наклон бюджетной линии.</td></tr>
+<tr><td>8</td><td>Совершенно конкурентная фирма уйдет с рынка в краткосрочном периоде, если цена опустится ниже минимума средних постоянных издержек</td><td class="no">Нет</td><td>Критерий — минимум <b>средних переменных</b> издержек. К тому же \(AFC=FC/q\) всё время убывает, и минимума у неё нет.</td></tr>
+<tr><td>9</td><td>Естественные монополии характеризуются постоянно возрастающим эффектом масштаба</td><td class="yes">Да</td><td>Естественная монополия возникает, когда \(LAC\) падает во всём диапазоне рыночного спроса (положительный эффект масштаба). Поэтому одной фирме производить дешевле, чем нескольким. Формулировка неидеальная, но ожидаемый ответ «Да».</td></tr>
+<tr><td>10</td><td>Теория абсолютных преимуществ является более совершенной, чем теория сравнительных преимуществ</td><td class="no">Нет</td><td>Наоборот: теория сравнительных преимуществ (Рикардо) общее. Она показывает выгоду торговли, даже когда у страны абсолютное преимущество во всём.</td></tr>
+</table></div>
+<p class="sim">Похожие задания: <a href="seminars.html#s01-12" target="_blank" rel="noopener">ДЗ 1, задача 12</a>, <a href="seminars.html#s13-1" target="_blank" rel="noopener">ДЗ 13, задача 1</a></p>
+</article>
+</section>
+
+<section class="sem" id="v2-2">
+<div class="semhead"><div><h2>Вариант 2 · Задание 2</h2><p>4 + 4 = 8 баллов</p></div><a class="book" href="textbook.html#t3" target="_blank" rel="noopener">Глава 3: оптимум потребителя →</a></div>
+<article class="card">
+<div class="cond"><p>Потребитель потребляет огурцы (\(x_c\) от ‘cucumbers’) и помидоры (\(x_t\) от ‘tomatoes’), при этом его функция полезности имеет вид \(U=3x_c^3x_t\); суммарно на огурцы и помидоры он ежемесячно тратит 400 динариев. Огурцы стоят 20 динариев за кг, а помидоры – 10 динариев за кг. Определите, сколько огурцов и сколько помидоров в месяц потребляет потребитель. <i>Использовать «shortcut» через показатели степеней в решении нельзя, только для самопроверки.</i></p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<div class="f">\[MU_c=9x_c^2x_t,\qquad MU_t=3x_c^3\qquad\Rightarrow\qquad MRS=\frac{MU_c}{MU_t}=\frac{3x_t}{x_c}\]</div>
+<p>Оптимум: \(\frac{3x_t}{x_c}=\frac{20}{10}=2\Rightarrow x_t=\frac23x_c\).</p>
+<p>Бюджет: \(20x_c+10\cdot\frac23x_c=400\Rightarrow\frac{80}{3}x_c=400\Rightarrow x_c=15\), \(x_t=10\).</p>
+<p>Ответ: <span class="ans">15 кг огурцов</span> и <span class="ans">10 кг помидоров</span>.</p>
+<p class="chk">Самопроверка: на огурцы уходит \(\frac34\) бюджета, 300 динариев, или 15 кг. На помидоры — 100 динариев, или 10 кг.</p>
+</div>
+<p class="sim">Похожие задачи: <a href="seminars.html#s05-10" target="_blank" rel="noopener">ДЗ 5, задача 8*</a>, <a href="seminars.html#s07-7" target="_blank" rel="noopener">ДЗ 7, задача 2*</a></p>
+</article>
+</section>
+
+<section class="sem" id="v2-3">
+<div class="semhead"><div><h2>Вариант 2 · Задание 3</h2><p>2 + 3·3 + 3 + 3 + 2·2 = 21 балл</p></div><a class="book" href="textbook.html#t2" target="_blank" rel="noopener">Глава 2: спрос и предложение →</a></div>
+<article class="card">
+<div class="cond"><p>Функция рыночного спроса является линейной. Функция рыночного предложения имеет вид: \(Q^s=-10+2p\). До введения потоварного налога на продавцов равновесный объем продаж составлял 4 единиц. Введение потоварного налога на продавцов увеличило цену потребителя на 1 руб., а равновесный объем продаж упал на 25%. Определите:</p>
+<p>a) значение равновесной цены в точке первоначального равновесия;<br>b) значения цены потребителя, цены производителя и объема продаж после введения налога;<br>c) сумму налоговых поступлений в бюджет;<br>d) уравнение функции спроса;<br>e) ценовую эластичность спроса при первоначальном и новом значениях цены потребителя.</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p><b>a)</b> \(4=-10+2p\Rightarrow\) <span class="ans">\(p_0=7\)</span>.</p>
+<p><b>b)</b> \(Q_1=0{,}75\cdot4=\) <span class="ans">3</span>, \(p_d=7+1=\) <span class="ans">8</span>. По кривой предложения: \(3=-10+2p_s\Rightarrow\) <span class="ans">\(p_s=6{,}5\)</span>. Налог \(t=8-6{,}5=1{,}5\).</p>
+<p><b>c)</b> \(T=1{,}5\cdot3=\) <span class="ans">4,5</span>.</p>
+<p><b>d)</b> Точки \((4;7)\) и \((3;8)\): наклон \(\frac{-1}{1}=-1\), \(Q=a-p\), \(4=a-7\Rightarrow a=11\):</p>
+<div class="f">\[Q^d=11-p\]</div>
+<p><b>e)</b></p>
+<div class="f">\[e_0=-1\cdot\frac74=-1{,}75,\qquad e_1=-1\cdot\frac83\approx-2{,}67\]</div>
+<p>Спрос эластичен в обеих точках, и с ростом цены эластичность по модулю растёт.</p>
+</div>
+<p class="sim">Почти та же задача: <a href="seminars.html#s03-6" target="_blank" rel="noopener">ДЗ 3, задача 6</a></p>
+</article>
+</section>
+
+<section class="sem" id="v2-4">
+<div class="semhead"><div><h2>Вариант 2 · Задание 4</h2><p>Баллы в условии не указаны</p></div><a class="book" href="textbook.html#t7" target="_blank" rel="noopener">Глава 7: совершенная конкуренция →</a></div>
+<article class="card">
+<div class="cond"><p>На некотором рынке совершенной конкуренции действуют фирмы двух типов: 100 фирм типа A, каждая из которых несет общие затраты \(TC_A=0{,}4q^2+2q+300\), и 200 фирм типа B, каждая из которых несет общие затраты в размере \(TC_B=0{,}1q^2+3q+100\).</p>
+<p>a) Выведите уравнение рыночного предложения.<br>b) Найдите равновесные цену и рыночный объем производства при условии, что рыночный спрос задан функцией \(Q^d=725-200p\).<br>c) Сколько при этом будет производить каждая из фирм типа A и каждая из фирм типа B?</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p><b>Тип A:</b> \(MC_A=0{,}8q+2\), \(\min AVC_A=2\). Отсюда \(q_A=1{,}25p-2{,}5\) при \(p\ge2\). У 100 фирм: \(125p-250\).</p>
+<p><b>Тип B:</b> \(MC_B=0{,}2q+3\), \(\min AVC_B=3\). Отсюда \(q_B=5p-15\) при \(p\ge3\). У 200 фирм: \(1000p-3000\).</p>
+<p><b>a)</b></p>
+<div class="f">\[Q^s=\begin{cases}0, &amp; p&lt;2\\125p-250, &amp; 2\le p&lt;3\\1125p-3250, &amp; p\ge3\end{cases}\]</div>
+<p><b>b)</b> Верхний участок: \(725-200p=1125p-3250\Rightarrow1325p=3975\Rightarrow p=3\). Средний участок даёт то же: \(725-200p=125p-250\Rightarrow p=3\). Спрос пересекает предложение ровно в точке излома: <span class="ans">\(p=3\)</span>, <span class="ans">\(Q=725-600=125\)</span>.</p>
+<p><b>c)</b> \(q_A=1{,}25\cdot3-2{,}5=\) <span class="ans">1,25</span>. Для фирм B цена равна их \(\min AVC=3\), поэтому <span class="ans">\(q_B=0\)</span>: им безразлично, работать или нет, а выпуск по формуле \(5\cdot3-15=0\). Проверка: \(100\cdot1{,}25=125\).</p>
+<figure class="fg"><svg viewBox="0 0 560 300" role="img" class="ch"><line x1="46.0" y1="260.0" x2="546.0" y2="260.0" class="ax"/><line x1="46.0" y1="260.0" x2="46.0" y2="14.0" class="ax"/><text x="546.0" y="292" text-anchor="end" class="lb">Q</text><text x="52.0" y="26.0" class="lb">p</text><line x1="46.0" y1="142.85714285714286" x2="166.19230769230768" y2="84.28571428571428" class="c2"/><line x1="166.19230769230768" y1="84.28571428571428" x2="526.7692307692307" y2="64.76190476190476" class="c2"/><text x="521.9615384615385" y="56.76190476190476" text-anchor="end" class="tx c2t">S</text><text x="51.76923076923077" y="100.68571428571428" class="tx c2t">только A</text><text x="286.38461538461536" y="103.35714285714286" class="tx c2t">A + B</text><line x1="46.0" y1="47.678571428571445" x2="526.7692307692307" y2="194.10714285714286" class="c1"/><text x="363.30769230769226" y="131.14285714285714" class="tx c1t">D: Q = 725 − 200p</text><line x1="166.19230769230768" y1="84.28571428571428" x2="166.19230769230768" y2="260.0" class="gd"/><line x1="46.0" y1="84.28571428571428" x2="166.19230769230768" y2="84.28571428571428" class="gd"/><circle cx="166.19230769230768" cy="84.28571428571428" r="5" class="pt"/><text x="40.0" y="146.85714285714286" text-anchor="end" class="tk">2</text><text x="40.0" y="88.28571428571428" text-anchor="end" class="tk">3</text><text x="166.19230769230768" y="276.0" text-anchor="middle" class="tk">125</text></svg><figcaption>Предложение — ломаная. Спрос проходит точно через излом при \(p=3\), где фирмы B только начинают производить.</figcaption></figure>
+</div>
+<div class="trap"><b>Ловушка:</b> многие пишут, что каждая фирма B что-то производит. При \(p=\min AVC_B\) её выпуск равен нулю. Весь рынок обслуживают фирмы A.</div>
+<p class="sim">Та же задача с другими числами: <a href="seminars.html#s11-9" target="_blank" rel="noopener">ДЗ 11, задача 9</a></p>
+</article>
+</section>
+
+<section class="sem" id="v2-5">
+<div class="semhead"><div><h2>Вариант 2 · Задание 5</h2><p>Баллы в условии не указаны</p></div><a class="book" href="textbook.html#t9" target="_blank" rel="noopener">Глава 9: монополистическая конкуренция →</a></div>
+<article class="card">
+<div class="cond"><p>Представим себе рынок монополистической конкуренции с \(N\) фирмами. Рыночные возможности каждой из этих фирм описываются следующими уравнениями:</p>
+<div class="f">\[\text{Спрос: } q=\frac{40}{N}-p\qquad\text{Валовые издержки: } TC=8+q^2\]</div>
+<p>a) Каким образом рост количества фирм \(N\) воздействует на кривую спроса каждой из фирм?<br>b) Сколько единиц продукции производит каждая из фирм?<br>c) По какой цене каждая фирма продает продукцию?<br>d) Какую прибыль получает каждая фирма?<br>e) Сколько фирм будет работать на этом рынке в долгосрочном периоде?</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p><b>a)</b> Обратный спрос \(p=\frac{40}{N}-q\). С ростом \(N\) свободный член \(\frac{40}{N}\) уменьшается, и кривая спроса каждой фирмы сдвигается <b>влево (вниз) параллельно</b>: покупатели делятся между большим числом фирм.</p>
+<p><b>b)</b> \(MR=\frac{40}{N}-2q\), \(MC=2q\). Из \(MR=MC\): <span class="ans">\(q=\frac{10}{N}\)</span>.</p>
+<p><b>c)</b> <span class="ans">\(p=\frac{40}{N}-\frac{10}{N}=\frac{30}{N}\)</span>.</p>
+<p><b>d)</b> \(\Pi=pq-TC=\frac{300}{N^2}-8-\frac{100}{N^2}=\) <span class="ans">\(\frac{200}{N^2}-8\)</span>.</p>
+<p><b>e)</b> В долгосрочном периоде вход продолжается, пока прибыль положительна, поэтому \(\Pi=0\): \(N^2=25\Rightarrow\) <span class="ans">\(N=5\)</span>. Тогда \(q=2\), \(p=6\).</p>
+<p class="chk">Проверка касания: \(AC=\frac8q+q=4+2=6=p\). Наклон \(AC\): \(-\frac{8}{q^2}+1=-1\), это наклон спроса. Спрос касается \(AC\), как и положено в долгосрочном равновесии.</p>
+</div>
+<p class="sim">Та же задача с другими числами: <a href="seminars.html#s13-8" target="_blank" rel="noopener">ДЗ 13, задача 7</a></p>
+</article>
+</section>
+
+<section class="sem" id="v2-6">
+<div class="semhead"><div><h2>Вариант 2 · Задание 6</h2><p>4 + 4 = 8 баллов</p></div><a class="book" href="textbook.html#t8" target="_blank" rel="noopener">Глава 8: монополия →</a></div>
+<article class="card">
+<div class="cond"><p>Постоянные издержки фирмы составляют 40 ед.; предельные издержки задаются уравнением \(MC=15-0{,}3q\). Спрос на продукцию фирмы описывается уравнением \(p=40-0{,}2q\). Определите объем выпуска, при котором прибыль фирмы максимальна, а также размер этой прибыли.</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p>\(TR=40q-0{,}2q^2\Rightarrow MR=40-0{,}4q\). Из \(MR=MC\): \(40-0{,}4q=15-0{,}3q\Rightarrow0{,}1q=25\Rightarrow\) <span class="ans">\(q=250\)</span>.</p>
+<p>Условие второго порядка: наклон \(MR\) (\(-0{,}4\)) меньше наклона \(MC\) (\(-0{,}3\)), значит, это максимум.</p>
+<p>\(TC=40+15q-0{,}15q^2\). При \(q=250\): \(p=40-50=-10\), \(TR=-2500\), \(TC=40+3750-9375=-5585\).</p>
+<div class="f">\[\Pi=-2500-(-5585)=3085\]</div>
+<p>Формальный ответ: <span class="ans">\(q=250\), \(\Pi=3085\)</span>.</p>
+</div>
+<div class="trap"><b>Внимание: похоже, в условии опечатка.</b> При \(q=250\) цена отрицательна (\(-10\)), а \(MC=15-75=-60\) и переменные издержки тоже отрицательны. Экономического смысла в этом нет. В варианте 1 те же формулы дают разумный ответ (\(q=25\), \(p=10\)). На экзамене лучше записать формальное решение и добавить фразу: «при найденном выпуске цена отрицательна, значит, в условии ошибка». Такая проверка показывает проверяющему, что вы понимаете смысл ответа.</div>
+<p class="sim">Похожие задачи: <a href="seminars.html#s12-3" target="_blank" rel="noopener">ДЗ 12, задача 3</a>, <a href="seminars.html#s12-9" target="_blank" rel="noopener">ДЗ 12, задача 9</a></p>
+</article>
+</section>
+
+<section class="sem" id="v2-7">
+<div class="semhead"><div><h2>Вариант 2 · Задание 7</h2><p>8 баллов</p></div><a class="book" href="textbook.html#t1" target="_blank" rel="noopener">Глава 1: ГПВ →</a></div>
+<article class="card">
+<div class="cond"><p>Некоторая страна в текущий момент времени производит 30 т апельсинов (A) и 60 т мандаринов (M). Альтернативная стоимость 1 т апельсинов неизменна и составляет 4 т мандаринов. Выведите алгебраически уравнение границы производственных возможностей (ГПВ) данной страны как зависимость <b>объема производства апельсинов от объема производства мандаринов</b>.</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p>ГПВ линейна. 1 т мандаринов стоит \(\frac14\) т апельсинов, так что наклон \(A\) по \(M\) равен \(-\frac14\).</p>
+<p>Если отказаться от всех 60 т мандаринов, получим ещё \(60/4=15\) т апельсинов: максимум \(A=45\).</p>
+<div class="f">\[A=45-0{,}25M\qquad(0\le M\le180)\]</div>
+<p>Проверка: \(M=60\Rightarrow A=30\).</p>
+</div>
+<p class="sim">Похожие задачи: <a href="seminars.html#s01-16" target="_blank" rel="noopener">ДЗ 1, задача 16</a>, <a href="seminars.html#s01-17" target="_blank" rel="noopener">ДЗ 1, задача 17</a></p>
+</article>
+</section>
+
+<section class="sem" id="v2-8">
+<div class="semhead"><div><h2>Вариант 2 · Задание 8</h2><p>5 + 1 = 6 баллов</p></div><a class="book" href="textbook.html#t11" target="_blank" rel="noopener">Глава 11: рынки факторов →</a></div>
+<article class="card">
+<div class="cond"><p>Функция спроса на труд имеет вид \(L^d=62-3w\), где \(L^d\) – величина спроса на труд, а \(w\) – ставка заработной платы. Предложение труда задано функцией \(L^s=20+4w\), где \(L^s\) – величина предложения труда. Правительство установило подоходный налог в размере 25% от ставки заработной платы, получаемой работником. Каким будет равновесное количество занятых после введения данного налога? Как и на сколько оно изменится по сравнению с количеством занятых до введения налога?</p></div>
+<h3 class="st">Решение</h3>
+<div class="sol">
+<p><b>До налога:</b> \(62-3w=20+4w\Rightarrow w=6\), \(L_0=44\).</p>
+<p><b>После налога</b> работник получает \(0{,}75w\):</p>
+<div class="f">\[L^s=20+4\cdot0{,}75w=20+3w\]</div>
+<p>\(62-3w=20+3w\Rightarrow w=7\) (на руки \(5{,}25\)), \(L_1=62-21=41\).</p>
+<p>Ответ: занятость <span class="ans">41</span>, она <b>сократится</b> на <span class="ans">3</span>.</p>
+<p class="chk">Попутно: налоговые сборы \(0{,}25\cdot7\cdot41=71{,}75\). Фирма платит на 1 больше прежнего (7 вместо 6), а работник получает на 0,75 меньше (5,25 вместо 6).</p>
+</div>
+<p class="sim">Та же задача с другими числами: <a href="seminars.html#s16-8" target="_blank" rel="noopener">ДЗ 16, задача 2</a></p>
+</article>
+</section>
+
+</main>
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+    </body>
+    </html>
