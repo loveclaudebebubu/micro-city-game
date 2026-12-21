@@ -193,6 +193,7 @@ nav.sems a span.cnt{font-weight:600}
 ul.tf{margin:0;padding-left:20px}ul.tf li{margin:0 0 7px}
 .gen ol{margin:0;padding-left:22px}.gen li{margin:0 0 6px}
 .hid{display:none!important}
+ul.fl{list-style:none;margin:0;padding:0}ul.fl li{padding:7px 0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 15%,transparent);overflow-x:auto}ul.fl li:last-child{border-bottom:0}ul.fl li>span:first-child{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:2px}
 @media print{
  header.top .row,nav.sems,.flt,.sim{display:none!important}
  header.top{padding:8px 0!important}
@@ -205,12 +206,12 @@ ul.tf{margin:0;padding-left:20px}ul.tf li{margin:0 0 7px}
 </style>
 <header class="top"><div class="wrap">
 <h1>Шпаргалка: алгоритмы решения задач по микроэкономике</h1>
-<p>Все типы задач курса, от темы 1 до 11. Для каждой: как её узнать по условию, шаги решения, главная ловушка и ссылки на разобранные примеры из ДЗ и экзаменов. Формулы собраны отдельно — в шпаргалке учебника.</p>
-<div class="row"><a class="pri" href="#gen">Общий алгоритм</a><a href="#tf">Тесты верно/неверно</a><a href="textbook.html#cheat" target="_blank" rel="noopener">Шпаргалка формул</a><a href="seminars.html" target="_blank" rel="noopener">Задачи семинаров</a><a href="exam1.html" target="_blank" rel="noopener">Разбор экзамена</a><a href="exam2.html" target="_blank" rel="noopener">Ещё два варианта</a></div>
+<p>Все типы задач курса, от темы 1 до 11. Для каждой: как её узнать по условию, шаги решения, главная ловушка и ссылки на разобранные примеры из ДЗ и экзаменов. В начале — полный список формул курса по темам.</p>
+<div class="row"><a class="pri" href="#gen">Общий алгоритм</a><a href="#tf">Тесты верно/неверно</a><a href="#fx">Все формулы</a><a href="seminars.html" target="_blank" rel="noopener">Задачи семинаров</a><a href="exam1.html" target="_blank" rel="noopener">Разбор экзамена</a><a href="exam2.html" target="_blank" rel="noopener">Ещё два варианта</a></div>
 <div class="flt"><input id="q" type="search" placeholder="Поиск по шпаргалке: налог, Курно, эластичность…" aria-label="Поиск по шпаргалке"><button type="button" onclick="window.print()">Распечатать</button></div>
 </div></header>
 <nav class="sems" aria-label="Темы"><div class="in">
-<a href="#gen"><b>0</b><span class="cnt">общее</span></a><a href="#k1"><b>1</b><span class="cnt">выбор, ГПВ</span></a><a href="#k2"><b>2</b><span class="cnt">рынок</span></a><a href="#k3"><b>3–4</b><span class="cnt">потребитель</span></a><a href="#k5"><b>5–6</b><span class="cnt">фирма</span></a><a href="#k7"><b>7</b><span class="cnt">конкуренция</span></a><a href="#k8"><b>8</b><span class="cnt">монополия</span></a><a href="#k9"><b>9</b><span class="cnt">монопол. конк.</span></a><a href="#k10"><b>10</b><span class="cnt">олигополия</span></a><a href="#k11"><b>11</b><span class="cnt">факторы</span></a><a href="#tf"><b>Т</b><span class="cnt">тесты</span></a>
+<a href="#gen"><b>0</b><span class="cnt">общее</span></a><a href="#fx"><b>Σ</b><span class="cnt">формулы</span></a><a href="#k1"><b>1</b><span class="cnt">выбор, ГПВ</span></a><a href="#k2"><b>2</b><span class="cnt">рынок</span></a><a href="#k3"><b>3–4</b><span class="cnt">потребитель</span></a><a href="#k5"><b>5–6</b><span class="cnt">фирма</span></a><a href="#k7"><b>7</b><span class="cnt">конкуренция</span></a><a href="#k8"><b>8</b><span class="cnt">монополия</span></a><a href="#k9"><b>9</b><span class="cnt">монопол. конк.</span></a><a href="#k10"><b>10</b><span class="cnt">олигополия</span></a><a href="#k11"><b>11</b><span class="cnt">факторы</span></a><a href="#tf"><b>Т</b><span class="cnt">тесты</span></a>
 </div></nav>
 <main class="sp">
 <p class="nores" id="nores">Ничего не нашлось. Попробуйте другое слово.</p>
@@ -239,6 +240,166 @@ ul.tf{margin:0;padding-left:20px}ul.tf li{margin:0 0 7px}
 <li><b>Ломаная:</b> сначала найдите точки излома (пороговые цены), потом решайте на каждом участке и проверяйте, попал ли ответ в свой участок.</li>
 <li><b>Проценты:</b> «упал на 25%» — умножить на 0,75; налог 20% с зарплаты — работник получает \(0{,}8w\).</li>
 </ol>
+</article>
+</div>
+</section>
+
+<!-- ===== Формулы ===== -->
+<section class="sem" id="fx">
+<div class="semhead"><div><h2>Все формулы курса</h2><p>Собраны из лекций, решений ДЗ и экзаменационных вариантов</p></div><a class="book" href="textbook.html#cheat" target="_blank" rel="noopener">Кратко в учебнике →</a></div>
+<div class="grid2">
+
+<article class="card al fx">
+<h3>Тема 1. Выбор и ГПВ</h3>
+<ul class="fl">
+<li><span>Альтернативные издержки \(X\)</span>\(\left|\frac{\Delta Y}{\Delta X}\right|\) — модуль наклона ГПВ</li>
+<li><span>Линейная ГПВ</span>\(Y=Y_{\max}-kX,\ \ Y_{\max}=Y_0+kX_0\)</li>
+<li><span>Экономические издержки</span>явные + неявные (упущенный доход)</li>
+<li><span>Прибыль</span>\(\Pi_{эк}=\Pi_{бух}-\text{неявные издержки}\)</li>
+<li><span>Дисконтирование</span>\(PV=\frac{FV}{(1+r)^t},\quad FV=PV(1+r)^t\)</li>
+</ul>
+</article>
+
+<article class="card al fx">
+<h3>Тема 2. Спрос и предложение</h3>
+<ul class="fl">
+<li><span>Рыночный спрос</span>\(Q^d(p)=\sum_i q_i(p)\), \(q_i=0\) выше максимальной цены покупателя \(i\)</li>
+<li><span>Излишек потребителя</span>\(CS=\int_0^{Q^*}p^d(Q)\,dQ-p^*Q^*\); для прямой \(\frac12(p_{\max}-p^*)Q^*\)</li>
+<li><span>Излишек производителя</span>\(PS=p^*Q^*-\int_0^{Q^*}p^s(Q)\,dQ\); для прямой \(\frac12(p^*-p_{\min})Q^*\)</li>
+<li><span>Через спрос \(Q(p)\)</span>\(\Delta CS=-\int_{p_0}^{p_1}Q(p)\,dp\)</li>
+<li><span>Налог \(t\) на продавцов</span>\(Q^s_{new}(p)=Q^s(p-t)\); \(p_d-p_s=t\); \(T=tQ_1\)</li>
+<li><span>Субсидия \(s\)</span>\(Q^s_{new}(p)=Q^s(p+s)\); \(p_s-p_d=s\); расходы \(sQ_1\)</li>
+<li><span>Доля бремени покупателя</span>\(\frac{e_s}{e_s-e_d}\) (\(e_d&lt;0\)); продавца \(\frac{-e_d}{e_s-e_d}\)</li>
+<li><span>Чистые потери</span>\(DWL=\frac12\,t\,(Q_0-Q_1)\)</li>
+<li><span>Потолок / пол цены</span>дефицит \(Q^d(\bar p)-Q^s(\bar p)\) / излишек \(Q^s-Q^d\)</li>
+</ul>
+</article>
+
+<article class="card al fx">
+<h3>Тема 2. Эластичность</h3>
+<ul class="fl">
+<li><span>Точечная</span>\(e=\frac{\%\Delta Q}{\%\Delta p}=Q'(p)\cdot\frac pQ\)</li>
+<li><span>Дуговая</span>\(e=\frac{Q_1-Q_0}{p_1-p_0}\cdot\frac{p_1+p_0}{Q_1+Q_0}\)</li>
+<li><span>Линейный спрос \(Q=a-bp\)</span>\(e=\frac{-bp}{a-bp}\); \(|e|=1\) при \(p=\frac a{2b}\)</li>
+<li><span>Степенной \(Q=Ap^{k}\)</span>\(e=k\) — постоянна</li>
+<li><span>Выручка</span>\(TR'_p=q(1+e)\): при \(|e|&gt;1\) снижение цены повышает \(TR\); max \(TR\) при \(|e|=1\)</li>
+<li><span>По доходу</span>\(e_I=Q'_I\cdot\frac IQ\): \(&gt;0\) нормальное, \(&lt;0\) инфериорное, \(&gt;1\) роскошь</li>
+<li><span>Перекрёстная</span>\(e_{1,2}=\frac{\partial Q_1}{\partial p_2}\cdot\frac{p_2}{Q_1}\): \(&gt;0\) заменители, \(&lt;0\) дополнители</li>
+<li><span>Предложения</span>\(e_s=Q^{s\prime}(p)\cdot\frac p{Q^s}\)</li>
+<li><span>Через проценты</span>\(\%\Delta Q\approx e\cdot\%\Delta p\)</li>
+</ul>
+</article>
+
+<article class="card al fx">
+<h3>Темы 3–4. Потребитель</h3>
+<ul class="fl">
+<li><span>Предельная полезность</span>\(MU_i=\frac{\partial U}{\partial x_i}\); дискретно \(\frac{\Delta U}{\Delta x}\)</li>
+<li><span>MRS</span>\(MRS_{1,2}=-\frac{dx_2}{dx_1}\Big|_{U=const}=\frac{MU_1}{MU_2}\)</li>
+<li><span>Бюджетная линия</span>\(p_1x_1+p_2x_2=I\Rightarrow x_2=\frac I{p_2}-\frac{p_1}{p_2}x_1\)</li>
+<li><span>Оптимум</span>\(\frac{MU_1}{MU_2}=\frac{p_1}{p_2}\iff\frac{MU_1}{p_1}=\frac{MU_2}{p_2}\)</li>
+<li><span>Кобб-Дуглас \(x_1^\alpha x_2^\beta\)</span>\(x_1=\frac{\alpha}{\alpha+\beta}\cdot\frac I{p_1},\ \ x_2=\frac{\beta}{\alpha+\beta}\cdot\frac I{p_2}\) (только для проверки)</li>
+<li><span>Заменители \(ax_1+bx_2\)</span>\(MRS=\frac ab\); всё на благо с большим \(\frac{a}{p_1}\) или \(\frac b{p_2}\)</li>
+<li><span>Дополнители \(\min(ax_1,bx_2)\)</span>\(ax_1=bx_2\Rightarrow x_1=\frac{bI}{bp_1+ap_2}\)</li>
+<li><span>Квазилинейная \(f(x_1)+x_2\)</span>\(f'(x_1)=\frac{p_1}{p_2}\), \(x_1\) не зависит от \(I\)</li>
+<li><span>Разложение</span>общий эффект = замещения + дохода</li>
+<li><span>Слуцкий</span>\(I'=p_1'x_1^A+p_2x_2^A\)</li>
+<li><span>Хикс</span>\(U(B)=U_A,\ \ MRS(B)=\frac{p_1'}{p_2}\)</li>
+<li><span>Труд — досуг</span>\(C=w(24-\ell)+N\); \(MRS_{\ell,C}=w\); с налогом \(w\to(1-t)w\)</li>
+</ul>
+</article>
+
+<article class="card al fx">
+<h3>Тема 5. Производство и выручка</h3>
+<ul class="fl">
+<li><span>Средний продукт</span>\(AP_L=\frac qL\) — производительность</li>
+<li><span>Предельный продукт</span>\(MP_L=\frac{\partial q}{\partial L}\)</li>
+<li><span>Максимум \(AP\)</span>\(MP_L=AP_L\)</li>
+<li><span>Кобб-Дуглас \(AK^\alpha L^{1-\alpha}\)</span>\(e_{q,K}=\alpha,\ e_{q,L}=1-\alpha\)</li>
+<li><span>Эффект масштаба</span>\(f(\lambda K,\lambda L)=\lambda^kf\): \(k&gt;1\) возрастающий, \(=1\) постоянный, \(&lt;1\) убывающий</li>
+<li><span>MRTS</span>\(MRTS_{L,K}=-\frac{dK}{dL}\Big|_{q=const}=\frac{MP_L}{MP_K}\)</li>
+<li><span>Выручка</span>\(TR=p(q)\,q,\ \ AR=p,\ \ MR=TR'\)</li>
+<li><span>MR и эластичность</span>\(MR=p\left(1+\frac1e\right)\)</li>
+</ul>
+</article>
+
+<article class="card al fx">
+<h3>Тема 6. Издержки и прибыль</h3>
+<ul class="fl">
+<li><span>Общие</span>\(TC=FC+VC(q)\)</li>
+<li><span>Средние</span>\(AC=\frac{TC}q=AFC+AVC,\ AFC=\frac{FC}q,\ AVC=\frac{VC}q\)</li>
+<li><span>Предельные</span>\(MC=TC'=VC'\); обратно \(TC=FC+\int_0^qMC\,dq\)</li>
+<li><span>Из средних</span>\(FC=(AC-AVC)\cdot q\)</li>
+<li><span>Через труд</span>\(MC=\frac w{MP_L},\ \ AVC=\frac w{AP_L}\) (если переменен только труд)</li>
+<li><span>Издержки факторов</span>\(TC=vK+wL\); цена капитала \(v=(r+\delta)P_K\)</li>
+<li><span>Изокоста</span>\(K=\frac{TC}v-\frac wvL\)</li>
+<li><span>Оптимум факторов</span>\(\frac{MP_L}{MP_K}=\frac wv\iff\frac{MP_L}w=\frac{MP_K}v\)</li>
+<li><span>Минимумы</span>\(MC=AVC\) в \(\min AVC\); \(MC=AC\) в \(\min AC\)</li>
+<li><span>Максимум прибыли</span>\(MR=MC\), \(MC'&gt;MR'\)</li>
+</ul>
+</article>
+
+<article class="card al fx">
+<h3>Тема 7. Совершенная конкуренция</h3>
+<ul class="fl">
+<li><span>Фирма</span>\(MR=AR=p\); \(p=MC\) на возрастающем участке</li>
+<li><span>Прибыль</span>\(\Pi=(p-AC)\,q\)</li>
+<li><span>Работать в SR</span>\(p\ge\min AVC\); закрыться при \(p&lt;\min AVC\)</li>
+<li><span>Предложение отрасли</span>\(Q^s(p)=\sum_j n_j\,q_j(p)\)</li>
+<li><span>Долгосрочное равновесие</span>\(p=MC=\min AC\), \(\Pi=0\), \(n=\frac{Q^d(p)}{q^*}\)</li>
+</ul>
+</article>
+
+<article class="card al fx">
+<h3>Тема 8. Монополия</h3>
+<ul class="fl">
+<li><span>Линейный спрос \(p=a-bQ\)</span>\(MR=a-2bQ\) — вдвое круче</li>
+<li><span>Оптимум</span>\(MR=MC\Rightarrow Q^*\), \(p^*=p^d(Q^*)\), \(\Pi=(p^*-AC)Q^*\)</li>
+<li><span>Индекс Лернера</span>\(L=\frac{p-MC}p=-\frac1e\in[0;1]\)</li>
+<li><span>Цена через эластичность</span>\(p=\frac{MC}{1+1/e}\)</li>
+<li><span>Чистые потери</span>треугольник между спросом и \(MC\) от \(Q_m\) до \(Q_c\); при постоянных \(MC\): \(\frac12(p_m-MC)(Q_c-Q_m)\)</li>
+<li><span>Потоварный налог</span>\(MR=MC+t\); max сборов: \(\frac{d}{dt}\big(t\,Q(t)\big)=0\)</li>
+<li><span>Аккордный налог</span>\(Q,\ p\) не меняются, \(\Pi\) падает на сумму налога</li>
+<li><span>Дискриминация 3-й степени</span>\(MR_1=MR_2=MC\); \(p_i=\frac{MC}{1+1/e_i}\)</li>
+<li><span>Открытая экономика</span>\(p_w=MC\); экспорт \(=q-Q^d(p_w)\)</li>
+</ul>
+</article>
+
+<article class="card al fx">
+<h3>Тема 9. Монополистическая конкуренция</h3>
+<ul class="fl">
+<li><span>Краткосрочно</span>\(MR=MC\), цена со спроса фирмы</li>
+<li><span>Долгосрочно</span>\(MR=MC,\ \ p=AC,\ \ p&gt;MC\)</li>
+<li><span>Касание</span>наклон спроса фирмы = наклон \(AC\)</li>
+<li><span>Число фирм</span>\(\Pi(N)=0\)</li>
+<li><span>Избыточная мощность</span>\(q&lt;q_{\min AC}\)</li>
+</ul>
+</article>
+
+<article class="card al fx">
+<h3>Тема 10. Олигополия и игры</h3>
+<ul class="fl">
+<li><span>Реакция Курно</span>\(q_1=\frac{a-c}{2b}-\frac{q_2}2\) (для \(p=a-bQ\), \(MC=c\))</li>
+<li><span>Курно, 2 фирмы</span>\(q_i=\frac{a-c}{3b}\)</li>
+<li><span>Курно, \(n\) фирм</span>\(q_i=\frac{a-c}{(n+1)b},\ \ p=\frac{a+nc}{n+1}\)</li>
+<li><span>Штакельберг</span>\(q_L=\frac{a-c}{2b},\ \ q_F=\frac{a-c}{4b}\)</li>
+<li><span>Бертран</span>\(p=c\)</li>
+<li><span>Монополия / картель</span>\(Q=\frac{a-c}{2b}\)</li>
+<li><span>Равновесие Нэша</span>каждый играет лучший ответ на стратегию другого</li>
+</ul>
+</article>
+
+<article class="card al fx">
+<h3>Тема 11. Рынки факторов</h3>
+<ul class="fl">
+<li><span>Спрос на труд</span>\(MRP_L=MR\cdot MP_L=w\)</li>
+<li><span>Конкурентная фирма</span>\(VMP_L=p\cdot MP_L=w\iff MP_L=\frac wp\) (реальная зарплата)</li>
+<li><span>Спрос на капитал</span>\(MRP_K=v\)</li>
+<li><span>Подоходный налог \(x\)</span>\(L^s_{new}(w)=L^s\big((1-x)w\big)\); сборы \(x\,w\,L_1\)</li>
+<li><span>Фиксированный налог \(T\)</span>\(L^s_{new}(w)=L^s(w-T)\)</li>
+<li><span>МРОТ</span>безработица \(L^s(w_{\min})-L^d(w_{\min})\)</li>
+<li><span>NPV</span>\(NPV=-I_0+\sum_{t=1}^T\frac{CF_t}{(1+r)^t}\); инвестировать при \(NPV&gt;0\)</li>
+<li><span>Бессрочный доход</span>\(PV=\frac Rr\)</li>
+</ul>
 </article>
 </div>
 </section>
@@ -834,7 +995,7 @@ ul.tf{margin:0;padding-left:20px}ul.tf li{margin:0 0 7px}
 </div>
 </section>
 
-<footer class="sf">Шпаргалка составлена по лекциям (темы 1–11), домашним заданиям к семинарам №1–16 и разобранным экзаменационным вариантам. Формулы — в шпаргалке учебника, подробные решения — на страницах семинаров и разборов экзамена.</footer>
+<footer class="sf">Шпаргалка составлена по лекциям (темы 1–11), домашним заданиям к семинарам №1–16 и разобранным экзаменационным вариантам. Подробные решения — на страницах семинаров и разборов экзамена.</footer>
 </main>
 <script>
 (function(){var q=document.getElementById('q');if(!q)return;
